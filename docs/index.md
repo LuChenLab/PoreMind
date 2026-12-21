@@ -4,6 +4,13 @@
 
 PoreMind is a Python framework for single-molecule nanopore signal analysis. It converts ABF and CSV current recordings into standardized event-level data and provides signal preprocessing, event detection, feature analysis, machine learning, waveform deep learning, prediction, and visualization through a shared workflow.
 
+<figure style="clear: both; width: 100%; margin: 1.5em auto;">
+  <a href="assets/Poremind_note1.png" title="View the full-size workflow diagram">
+    <img src="assets/Poremind_note1.png" width="100%" alt="PoreMind functions for processing current traces, detecting and filtering events, training models, interpreting predictions and classifying new samples">
+  </a>
+  <figcaption>PoreMind workflow and core functions</figcaption>
+</figure>
+
 ## Start here
 
 - [Install PoreMind](installation.md) and its optional readers or model dependencies.
