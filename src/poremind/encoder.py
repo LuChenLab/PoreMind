@@ -44,7 +44,27 @@ def _asset(name, digest=None):
 
 
 class PoreMindWaveformEncoder:
-    """Train or adapt one autoencoder on analysis.filtered_df."""
+    """Learn a fixed-length representation of each filtered nanopore event.
+
+    Parameters
+    ----------
+    model_name : str
+        Autoencoder architecture. The default is ResidualConv1DAE.
+    latent_dim : int
+        Number of features per event (default 32).
+    input_len : int
+        Number of points after linear interpolation (default 100).
+    expand : int
+        Additional samples on each side of the event, clipped at the trace
+        boundaries (default 1).
+    scale : str or None
+        Waveform normalization. Options are "blockade" (default), "mad",
+        "minmax" and "none".
+    device : str
+        "auto" uses CUDA when available and CPU otherwise.
+    **kwargs
+        Architecture parameters such as num_blocks for ResidualConv1DAE.
+    """
 
     def __init__(self, model_name="ResidualConv1DAE", latent_dim=32, *, input_len=100,
                  expand=1, scale="blockade", device="auto", **kwargs):
@@ -61,11 +81,17 @@ class PoreMindWaveformEncoder:
 
     @staticmethod
     def list_pretrained():
-        """Map stable identifiers to configuration summaries and file digests."""
+        """Return a dictionary of checkpoint IDs, default selections and file checksums."""
         return json.loads(_asset("registry.json").read_text(encoding="utf8"))
 
     @classmethod
     def from_pretrained(cls, model_name="ResidualConv1DAE", latent_dim=None, device="auto"):
+        """Load pretrained weights by architecture or exact checkpoint ID.
+
+        With an architecture name, latent_dim defaults to 32. A full ID
+        such as "ResidualConv1DAE/latent32_b5" selects a specific run.
+        Local files take precedence over cached or downloaded weights.
+        """
         registry = cls.list_pretrained()
         key = model_name
         if key not in registry:
@@ -90,6 +116,7 @@ class PoreMindWaveformEncoder:
 
     @classmethod
     def load(cls, model_dir, device="auto"):
+        """Load a local encoder from a directory containing config.json and best_model.pt."""
         path = Path(model_dir)
         return cls._restore(json.loads((path / "config.json").read_text(encoding="utf8")),
                             path / "best_model.pt", device)
@@ -99,6 +126,10 @@ class PoreMindWaveformEncoder:
             raise ValueError("Fit or load an encoder first.")
 
     def save(self, model_dir):
+        """Save the configuration and weights to a user directory.
+
+        Training history is written to history.csv when available.
+        """
         self._check()
         path = Path(model_dir).resolve()
         if any(path.is_relative_to(root.resolve()) for root in (_LOCAL, _CACHE)):
@@ -120,11 +151,40 @@ class PoreMindWaveformEncoder:
         return torch.from_numpy(x)
 
     def fit(self, analysis, epochs=100, lr=1e-3, **kwargs):
-        """Initialize new weights. Use finetune to preserve a loaded model."""
+        """Train from random weights and return the fitted encoder.
+
+        The analysis must contain filtered events and denoised traces.
+        Training minimizes mean squared reconstruction error and retains
+        the weights with the lowest validation error.
+
+        Keyword arguments
+        -----------------
+        groups : array-like, optional
+            One group ID per filtered event in row order. Omit for a random
+            event split. Grouped splitting requires at least two groups.
+        validation_split : float
+            Fraction of groups or events reserved for validation (default 0.2).
+        dataset_ids : array-like, optional
+            Source dataset for each filtered event, in row order.
+        balanced_sampling : bool
+            Sample training events inversely to dataset size. Requires
+            dataset_ids. Disabled by default.
+        batch_size : int
+            Number of events per batch (default 512).
+        seed : int
+            Random seed for splitting and training (default 42).
+        patience : int
+            Stop after this many epochs without improvement (default 15).
+        """
         return self._train(analysis, False, epochs, lr, **kwargs)
 
     def finetune(self, analysis, epochs=20, lr=1e-4, **kwargs):
-        """Continue reconstruction training with existing weights."""
+        """Continue reconstruction training and return the updated encoder.
+
+        Requires a fitted or loaded encoder. The same split and sampling
+        options as fit are available. Pass groups again for a grouped split.
+        The default early stopping patience is five epochs.
+        """
         self._check()
         return self._train(analysis, True, epochs, lr, **kwargs)
 
@@ -207,12 +267,15 @@ class PoreMindWaveformEncoder:
         return np.concatenate(result)
 
     def transform(self, analysis, batch_size=512):
+        """Return an array of shape (n_events, latent_dim) in filtered event order."""
         return self._predict(analysis, analysis.filtered_df, batch_size, "embedding")
 
     def reconstruct(self, analysis, batch_size=512):
+        """Return reconstructed waveforms of shape (n_events, input_len) on the input scale."""
         return self._predict(analysis, analysis.filtered_df, batch_size, "reconstruction")
 
     def reconstruction_error(self, analysis, batch_size=512):
+        """Return the mean squared reconstruction error of each filtered event."""
         return self._predict(analysis, analysis.filtered_df, batch_size, "error")
 
     def _snapshot(self):

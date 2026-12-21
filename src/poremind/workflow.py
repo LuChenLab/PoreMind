@@ -1211,7 +1211,13 @@ class MultiSampleAnalysis:
         return {"folds": folds, "aggregate": agg, "labels": all_labels}
 
     def add_embeddings(self, encoder, prefix: str = "AE", batch_size: int = 512) -> list[str]:
-        """Attach embeddings in event order. Reusing a prefix replaces its previous columns."""
+        """Add one embedding per filtered event and return the column names.
+
+        The fitted encoder reads denoised waveforms in filtered_df row order.
+        Reusing a prefix replaces its previous columns. Choose distinct
+        prefixes to retain features from several encoders. A copy of each
+        encoder is retained for classification of new samples.
+        """
         values = encoder.transform(self, batch_size=batch_size)
         cols = [f"{prefix}_{i+1}" for i in range(values.shape[1])]
         saved = getattr(self, "_embeddings", {})

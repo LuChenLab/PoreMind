@@ -1,8 +1,8 @@
 # PoreMind Single-Molecule Nanopore Analysis Framework
 
-This document describes the implementation that is currently present in this repository. It is an offline, multi-sample workflow for ABF and CSV current traces; it does not claim a real-time acquisition service, HDF5 reader, REST API, or a separate report-generation package.
+PoreMind analyzes single-molecule events in recorded ABF and CSV current traces. Each event retains its sample and trace identifiers so that feature measurements and predictions can be traced back to the original signal.
 
-## 1. Implemented workflow
+## 1. Analysis workflow
 
 ```text
 ABF/CSV files
@@ -12,6 +12,7 @@ ABF/CSV files
     -> detect_events (full traces)
     -> extract_features
     -> filter_events
+    -> add_embeddings (optional)
     -> PCA / t-SNE / UMAP / plots
     -> build_best_model or build_DL_model
     -> classify_new_samples
@@ -26,6 +27,7 @@ PoreMind/
   pyproject.toml
   README.md
   README.zh.md
+  pretrained_models/ # published weights, model configurations and registry
   src/
     poremind/
       io.py          # ABF/CSV readers and Trace
@@ -34,6 +36,8 @@ PoreMind/
       events.py      # low-level threshold/CUSUM/PELT/HMM detectors
       features.py    # Event table and numeric feature selection
       workflow.py    # MultiSampleAnalysis orchestration and ML/DL
+      autoencoders.py # waveform autoencoder architectures
+      encoder.py     # training, fine-tuning and embedding extraction
       magjam.py      # standalone MAGJAM components and registry
       ml.py          # low-level ML package APIs
       pl.py          # plotting and DL attribution accessor
@@ -99,6 +103,10 @@ Detection methods are `threshold`, `zscore_threshold`, `cusum`, `pelt`, and `hmm
 
 The method updates `feature_df` with `is_noise` and `quality_tag`, and stores rows tagged `valid` in `filtered_df`. Plotting is available through `analysis.pl` and the compatibility alias `analysis.plot`, including current/event views, 2D/3D feature plots, stacked proportions, boxplots, model confusion matrices, metric bars, fold loss, and DL attribution.
 
+### Self-supervised waveform features
+
+After filtering, [waveform encoders](self-supervised.md) operate on the denoised signal between the event boundaries, with optional flanking samples. The encoder learns to reconstruct each waveform. `add_embeddings` appends the resulting features to `filtered_df` in event order. The original measurements in `feature_df` remain available for comparison.
+
 ## 7. Modeling
 
 ### Classical ML
@@ -124,12 +132,11 @@ For a custom DL model, pass an instantiated `torch.nn.Module` with a `forward` m
 
 ## 8. New-sample prediction
 
-`classify_new_samples` creates a new analysis object, reuses the training preprocessing and detection state, extracts features, and dispatches to either a stored ML model or a stored DL package. ML output columns are `pred_label` and `pred_proba_<class>`. DL output columns are suffixed with the trained model name, for example `pred_label_MAGJAM` and `pred_proba_A_MAGJAM`.
+`classify_new_samples` creates a new analysis object, reuses the training preprocessing and detection state, extracts features, and dispatches to either a stored ML model or a stored DL package. If a classical classifier uses embeddings, the saved encoder generates the same feature columns for the new events. ML output columns are `pred_label` and `pred_proba_<class>`. DL output columns are suffixed with the trained model name, for example `pred_label_MAGJAM` and `pred_proba_A_MAGJAM`.
 
 ## 9. Current scope and limitations
 
 - Input readers currently implemented: ABF and CSV.
 - The package is an offline analysis workflow; near-real-time acquisition and REST serving are outside the current code.
-- After filtering, [waveform embeddings](self-supervised.md) can augment handcrafted features.
 - Event-level CV can overestimate generalization when events from the same sample are correlated; sample-level splitting should be used when the study design permits it.
 

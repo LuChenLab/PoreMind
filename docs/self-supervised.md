@@ -1,8 +1,10 @@
-# Self-supervised waveform features
+# Self-supervised learning for event waveforms
 
-Install the DL extra from the checkout with `pip install -e ".[dl]"`. Start with an analysis that has completed event detection, feature extraction and filtering. Check the event boundaries and the baseline before training. The encoder reads denoised signals for the rows of `analysis.filtered_df`.
+An autoencoder learns to reconstruct a current waveform from a small set of numbers called an *embedding*. No class labels are required. In PoreMind, each embedding describes one event. You can use it to compare waveform shapes or combine it with measurements such as dwell time and blockade ratio.
 
-## Use a published model
+## Extract embeddings
+
+Install the deep learning dependencies from the PoreMind source directory with `pip install -e ".[dl]"`. The example assumes that you have [detected and filtered events](workflow.md) and checked their boundaries and baselines.
 
 ```python
 from poremind import PoreMindWaveformEncoder
@@ -12,28 +14,71 @@ cols = analysis.add_embeddings(encoder)
 analysis.do_pca(feature_cols=cols)
 ```
 
-Each retained event receives one row of features. The returned list contains `AE_1` through `AE_32`. Reusing a prefix replaces its columns. Pass `prefix="second"` to keep a separate set. After re-filtering, extract embeddings again.
+The default `ResidualConv1DAE` has three residual blocks. It maps each waveform to 32 values. `add_embeddings` adds these values to the corresponding row of `analysis.filtered_df` and returns the column names `AE_1` through `AE_32`. The PCA above uses only these columns.
 
-The default uses the three-block residual model from the comparison notebooks. All 66 checkpoints use 100 interpolated points, one extra sample on each side and blockade scaling. Call `PoreMindWaveformEncoder.list_pretrained()` to inspect the catalog. Pass a full key such as `"ResidualConv1DAE/latent32_b5"` to select a specific run. A checkout uses local weights. Installed packages fetch the catalog and the chosen pair of files into `~/.cache/poremind/models/v1` on first use. Use `load(directory)` for offline work. Set `device="cpu"` to force CPU execution.
+Reusing a prefix replaces the previous embeddings. To compare two encoders, give the second one a distinct prefix, for example `analysis.add_embeddings(other_encoder, prefix="Conv")`. Extract the embeddings again if you rerun event filtering.
 
-## Train and fine-tune
+## Choose a pretrained model
+
+PoreMind provides 66 sets of pretrained weights across [10 architectures](models.md#self-supervised-waveform-embeddings). Each architecture is available with 8, 16 or 32 embedding dimensions. The [model catalog](https://github.com/LuChenLab/PoreMind/tree/main/pretrained_models) describes the training data and the default configuration for each architecture and dimension.
+
+Some configurations share the same embedding dimension. The full identifier selects a specific set of weights. For example, the five-block residual model also produces 32 features per event.
 
 ```python
-encoder = PoreMindWaveformEncoder("Conv1DAE", latent_dim=16)
-encoder.fit(analysis, epochs=100, groups=analysis.filtered_df["sample_id"])
-encoder.save("runs/my_encoder")
+catalog = PoreMindWaveformEncoder.list_pretrained()
+five_block = PoreMindWaveformEncoder.from_pretrained("ResidualConv1DAE/latent32_b5")
+```
 
+### Waveform preprocessing
+
+All 66 models use the same input format. PoreMind takes the denoised current trace and includes one additional sampling point before and after each event where available. It normalizes the current relative to the baseline using `(I₀ − I) / I₀`, where `I₀` is the baseline current, then linearly interpolates the waveform to 100 points.
+
+Resampling gives every waveform the same length. To retain absolute dwell time as a separate predictor, include `duration_s` alongside the embedding columns.
+
+### Storage and device selection
+
+PoreMind looks for the model configuration and weights in the local repository, then in `~/.cache/poremind/models/v1/`. Missing files are downloaded from GitHub and cached for reuse. For offline analysis, `PoreMindWaveformEncoder.load(directory)` reads a directory containing `config.json` and `best_model.pt`.
+
+The encoder uses CUDA when available and otherwise runs on the CPU. Both loading methods accept `device="cpu"` or `device="cuda"`.
+
+## Train an encoder on your own events
+
+Reserve independent test samples before training or fine-tuning. In the following example, `analysis` contains only the samples available for model development. Passing sample IDs keeps all events from each sample together in either the training or validation set. This requires at least two distinct samples.
+
+```python
+groups = analysis.filtered_df["sample_id"]
+encoder = PoreMindWaveformEncoder("Conv1DAE", latent_dim=16)
+encoder.fit(analysis, epochs=100, groups=groups)
+encoder.save("runs/my_encoder")
+```
+
+`fit` initializes new weights. By default, the validation split is 20% of the groups, or 20% of the events if you omit `groups`. When pooling datasets of different sizes, pass one source identifier per event in `dataset_ids` and set `balanced_sampling=True` to give each source equal expected weight during training.
+
+## Fine-tune an existing encoder
+
+`finetune` continues training from the current weights. The example loads a saved encoder. To adapt a published model instead, initialize `adapted` with `PoreMindWaveformEncoder.from_pretrained()`. Supply the grouping variable on each training call.
+
+```python
 adapted = PoreMindWaveformEncoder.load("runs/my_encoder")
-adapted.finetune(analysis, epochs=20, lr=1e-4)
+adapted.finetune(analysis, epochs=20, lr=1e-4, groups=groups)
 adapted.save("runs/adapted")
 cols = analysis.add_embeddings(adapted)
 ```
 
-For official weights, call `finetune` directly on the result of `from_pretrained`. Training starts from random weights with `fit`. Fine-tuning starts from current weights and minimizes waveform reconstruction MSE. Neither step requires labels. The best validation epoch is retained. Inspect `encoder.history`, `encoder.reconstruct(analysis)` and `encoder.reconstruction_error(analysis)` for quality checks.
+### Assess reconstruction quality
 
-Provide at least two independent groups when using `groups`. Omitting it gives a random event split. Pass `dataset_ids` and `balanced_sampling=True` to balance training sources. Keep independent test samples out of both training and adaptation. This split only controls reconstruction training. Downstream event-level cross-validation can overestimate generalization, especially if representation learning saw the validation events.
+Both methods retain the weights with the lowest validation mean squared error (MSE). The `adapted.history` table reports training and validation errors for each epoch. To inspect individual events, use the reconstructed waveforms and their errors in the same row order as `analysis.filtered_df`.
 
-## Classify new samples
+```python
+reconstructed = adapted.reconstruct(analysis)
+errors = adapted.reconstruction_error(analysis)
+```
+
+A low reconstruction error indicates that the model preserves the input waveform. Whether the embedding distinguishes event classes requires a separate classification analysis.
+
+## Classify events in new samples
+
+For labeled data, the following example combines the embeddings with five handcrafted features. Each class needs enough events for five folds. Define `new_sample_paths` as a mapping from sample IDs to recording paths.
 
 ```python
 hand = ["duration_s", "blockade_ratio", "segment_std", "segment_skew", "segment_kurt"]
@@ -41,6 +86,8 @@ package = analysis.build_best_model(feature_cols=hand + cols, cv=5)
 other, predictions = analysis.classify_new_samples(new_sample_paths)
 ```
 
-Use labeled events with enough examples per class for the selected folds. Pass only `cols` for embedding-only classification. The classifier stores a CPU snapshot of the encoder for new samples. Refit the classifier if you want to use newly adapted weights.
+Use `feature_cols=cols` to evaluate embeddings alone. PoreMind retains a copy of the encoder used for classification and applies it to new events. After further fine-tuning, regenerate the embeddings and refit the classifier to use the updated weights.
 
-In the local UI, open **Self-supervised learning** after filtering. Choose Official, Local or Train. Set a new output folder name to save weights under `ui_exports/encoders`. Extract embeddings, then apply Handcrafted, Embedding or Combined to the reduction and classical ML selectors.
+**Validation across samples.** The `groups` argument controls the reconstruction split only. `build_best_model` uses event-level cross-validation. Events from one sample may occur in several folds, and the encoder may already have seen validation events. To assess performance on independent samples, evaluate the complete workflow on samples excluded from both representation learning and classifier training.
+
+See the [local Web UI guide](local-ui.md) for the same workflow in Gradio and the [example notebook](https://github.com/LuChenLab/PoreMind/blob/main/notebooks/self_supervised_learning.ipynb) for a complete analysis with simulated data.
