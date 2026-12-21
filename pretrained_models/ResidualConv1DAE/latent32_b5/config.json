@@ -1,0 +1,26 @@
+{
+  "model_name": "ResidualConv1DAE",
+  "latent_dim": 32,
+  "channels": 64,
+  "num_blocks": 5,
+  "kernel_size": 3,
+  "dropout": 0.1,
+  "lr": 0.001,
+  "run_name": "ResidualConv1DAE__latent32__lr0p001__drop0p1__channels64__num_blocks5__kernel_size3__7e1493ec",
+  "input_len": 100,
+  "dataset_balanced_sampling": true,
+  "best_epoch": 64,
+  "best_val_mse": 0.0012287927384022623,
+  "train_config": {
+    "epochs": 100,
+    "early_stopping_patience": 15,
+    "batch_size": 512,
+    "weight_decay": 0.0001,
+    "scheduler_factor": 0.5,
+    "scheduler_patience": 5,
+    "gradient_clip_norm": 1.0,
+    "seed": 42,
+    "device": "cuda",
+    "dataset_balanced_sampling": true
+  }
+}

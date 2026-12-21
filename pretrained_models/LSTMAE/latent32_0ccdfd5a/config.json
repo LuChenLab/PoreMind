@@ -1,0 +1,25 @@
+{
+  "model_name": "LSTMAE",
+  "latent_dim": 32,
+  "hidden_size": 128,
+  "num_layers": 2,
+  "dropout": 0.1,
+  "lr": 0.001,
+  "run_name": "LSTMAE__latent32__lr0p001__drop0p1__hidden_size128__num_layers2__0ccdfd5a",
+  "input_len": 100,
+  "dataset_balanced_sampling": true,
+  "best_epoch": 99,
+  "best_val_mse": 0.0009528992377454415,
+  "train_config": {
+    "epochs": 100,
+    "early_stopping_patience": 15,
+    "batch_size": 512,
+    "weight_decay": 0.0001,
+    "scheduler_factor": 0.5,
+    "scheduler_patience": 5,
+    "gradient_clip_norm": 1.0,
+    "seed": 42,
+    "device": "cuda",
+    "dataset_balanced_sampling": true
+  }
+}

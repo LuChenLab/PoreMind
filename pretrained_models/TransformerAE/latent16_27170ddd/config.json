@@ -1,0 +1,27 @@
+{
+  "model_name": "TransformerAE",
+  "latent_dim": 16,
+  "d_model": 64,
+  "nhead": 4,
+  "num_layers": 2,
+  "dim_feedforward": 128,
+  "dropout": 0.1,
+  "lr": 0.001,
+  "run_name": "TransformerAE__latent16__lr0p001__drop0p1__num_layers2__d_model64__nhead4__dim_feedforward128__27170ddd",
+  "input_len": 100,
+  "dataset_balanced_sampling": true,
+  "best_epoch": 37,
+  "best_val_mse": 0.0006777380949642975,
+  "train_config": {
+    "epochs": 100,
+    "early_stopping_patience": 15,
+    "batch_size": 512,
+    "weight_decay": 0.0001,
+    "scheduler_factor": 0.5,
+    "scheduler_patience": 5,
+    "gradient_clip_norm": 1.0,
+    "seed": 42,
+    "device": "cuda",
+    "dataset_balanced_sampling": true
+  }
+}

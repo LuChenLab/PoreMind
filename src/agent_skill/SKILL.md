@@ -57,7 +57,7 @@ PoreMind is the primary analysis backend. Do not reimplement functionality that 
 6. Parameter changes go to `01_params.draft.json`; confirmed parameters go to `02_params.lock.json`.
 7. User feedback and agent decisions go to `logs/event_feedback.md` or `logs/decisions.md`.
 8. Save `reproduce_analysis.py` before considering a run complete.
-9. `PoreMindWaveformEncoder` is an optional S7 feature/representation extension. Do not run waveform embeddings by default, and never use it as an event detector.
+9. `PoreMindWaveformEncoder` is an optional post-S8 feature/representation extension. Do not run waveform embeddings by default, and never use it as an event detector.
 10. Event-level classification performance is not sample-level or clinical validation. Say this clearly when reporting model results.
 11. Long-running steps must report progress in `logs/progress.md`.
 
@@ -196,7 +196,7 @@ The current package also exposes the PyTorch-backed MAGJAM symbols lazily:
 from poremind import MAGJAM_MODELS, MSSJambaHybrid, MAGJAMExtractor, MAGJAMFullModel
 ```
 
-`PoreMindWaveformEncoder` is not exported by the current package. If an environment does not expose it, do not invent embeddings; explain that the interface is unavailable and continue with handcrafted features or PoreMind DL when appropriate.
+Use `from poremind import PoreMindWaveformEncoder` with the DL extra. After S8 filtering and user approval, load with `encoder = PoreMindWaveformEncoder.from_pretrained("ResidualConv1DAE")` and call `cols = analysis.add_embeddings(encoder)`. Follow poremind_encoder_policy.md. If unavailable, report the missing dependency and never fabricate embeddings.
 
 ## 12. Required Output Format
 
@@ -255,7 +255,7 @@ Important files include `02_params.lock.json`, `reproduce_analysis.py`, `logs/ev
 
 ## 14. Feature Filtering Visualization and Modeling Defaults
 
-S7 must save `s6_events/feature_df.csv` and generate two default feature maps: `blockade_ratio` vs `duration_s` and `blockade_ratio` vs `segment_std`. The main user-facing S7 feature maps must display only the `blockade_ratio` range from 0 to 1 on the x-axis, because PoreMind's `blockade_ratio` is a unitless ratio, not a percentage. Values outside 0-1 may still be counted and summarized as outliers, but they should not stretch the main decision plot. Ask the user to confirm the blockade-ratio inclusion range for S8 `blockade_gmm`, and ask whether they have prior knowledge of the expected blockade-ratio range. Do not run waveform embeddings by default; offer them only as an optional S7 extension.
+S7 must save `s6_events/feature_df.csv` and generate two default feature maps: `blockade_ratio` vs `duration_s` and `blockade_ratio` vs `segment_std`. The main user-facing S7 feature maps must display only the `blockade_ratio` range from 0 to 1 on the x-axis, because PoreMind's `blockade_ratio` is a unitless ratio, not a percentage. Values outside 0-1 may still be counted and summarized as outliers, but they should not stretch the main decision plot. Ask the user to confirm the blockade-ratio inclusion range for S8 `blockade_gmm`, and ask whether they have prior knowledge of the expected blockade-ratio range. Do not run waveform embeddings by default; offer them only as an optional post-S8 extension.
 
 S8 must default to PoreMind native `analysis.filter_events(method="blockade_gmm")` using the user-confirmed or S7-suggested `blockage_lim`. If no range is confirmed, propose a range from the S7 feature maps and stop for confirmation before filtering. S8 QC must include retained/rejected versions of the same two feature maps, again using 0-1 as the main displayed `blockade_ratio` range. Do not label `blockade_ratio` as percent unless a separate visualization-only percent column is explicitly created; keep PoreMind filtering parameters on the raw ratio scale, for example 0.2-0.8 rather than 20-80.
 

@@ -7,11 +7,16 @@ import pytest
 from poremind import __version__, create_analysis_object
 
 
-def _make_trace(path: Path, seed: int):
+def _make_trace(path: Path, seed: int, dense=False):
     rng = np.random.default_rng(seed)
     sr = 10000
     t = np.arange(0, 1.0, 1 / sr)
     sig = rng.normal(0, 0.3, size=t.shape)
+    if dense:
+        # Enough events for the CNN to stratify the inner validation split in each fold.
+        sig += 10
+        for start in range(150, 9800, 235):
+            sig[start:start+35] -= rng.uniform(2, 3)
     sig[2000:2060] -= 4.0
     sig[6500:6580] -= 5.0
     pd.DataFrame({"time": t, "current": sig}).to_csv(path, index=False)
@@ -33,8 +38,8 @@ def test_object_workflow_end_to_end(tmp_path: Path):
     s1 = tmp_path / "A1.csv"
     s2 = tmp_path / "B1.csv"
     new_s = tmp_path / "U1.csv"
-    _make_trace(s1, 42)
-    _make_trace(s2, 7)
+    _make_trace(s1, 42, dense=True)
+    _make_trace(s2, 7, dense=True)
     _make_trace(new_s, 100)
 
     analysis = create_analysis_object(
@@ -139,6 +144,7 @@ def test_object_workflow_end_to_end(tmp_path: Path):
         end_ms=300.0,
         detect_method="threshold",
         detect_direction="up",
+        exclude_current=False,
         baseline_method="global_quantile",
         baseline_params={"q": 0.5},
         detect_params={"sigma_k": 3.0, "min_duration_s": 0.0, "noise_method": "std"},
@@ -460,3 +466,37 @@ def test_filter_events_knn_background_excludes_bg_from_knn(tmp_path: Path):
         analysis.filtered_df["blockade_ratio"] == 99.0, "sample_id"
     ].values
 
+
+
+def test_embedding_prediction(tmp_path):
+    pytest.importorskip("torch")
+    from poremind import PoreMindWaveformEncoder
+    from sklearn.tree import DecisionTreeClassifier
+    from ui.controller import AnalysisController
+
+    files = {str(i): tmp_path / f"{i}.csv" for i in range(6)}
+    for i, path in files.items():
+        _make_trace(path, int(i))
+    a = create_analysis_object(files, {i: str(int(i) % 2) for i in files}, reader="csv")
+    a.load().denoise(method="moving_average", window=5)
+    a.detect_events(detect_method="threshold", detect_params={"sigma_k": 3.5, "min_duration_s": 0.001},
+                    baseline_method="rolling_quantile", baseline_params={"window": 201, "q": 0.5},
+                    exclude_current=False)
+    a.filtered_df = a.extract_features().copy()
+    enc = PoreMindWaveformEncoder.from_pretrained("LinearAE", 8, device="cpu")
+    cols = a.add_embeddings(enc)
+    a.build_best_model(models={"tree": DecisionTreeClassifier()}, feature_cols=["duration_s", *cols], cv=2)
+    enc.finetune(a, epochs=1)
+    a.add_embeddings(enc)
+    new = tmp_path / "new.csv"
+    _make_trace(new, 234)
+    _, out = a.classify_new_samples({"new": new})
+    assert len(out) and "pred_label" in out
+    ctl = AnalysisController()
+    ctl.session.analysis = a
+    saved = ctl.save_classical_model_bundle(tmp_path / "bundle.zip")
+    other = AnalysisController()
+    other.load_classical_model_bundle(saved)
+    _, restored = other.session.analysis.classify_new_samples({"new": new})
+    np.testing.assert_allclose(out[cols], restored[cols])
+    np.testing.assert_array_equal(out.pred_label, restored.pred_label)

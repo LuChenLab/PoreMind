@@ -47,4 +47,4 @@ The model-package helpers serialize and load supported model dictionaries. See [
 
 ## Self-supervised waveform embeddings
 
-The repository's current Python package does not export a callable `PoreMindWaveformEncoder` API. This book therefore does not provide executable embedding examples; use the implemented feature-based or waveform-classification workflows above.
+Use [self-supervised learning](self-supervised.md) to encode filtered waveforms before reduction or classical classification.

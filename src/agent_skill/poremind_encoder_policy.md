@@ -1,62 +1,17 @@
-# PoreMindWaveformEncoder Policy
+# Waveform embeddings
 
-`PoreMindWaveformEncoder` is an optional S7 event-waveform representation tool. It does not detect events and does not fix event boundaries.
-
-Do not run waveform embeddings by default. Use it only when the user explicitly asks for embeddings, or when S7 feature maps show that handcrafted features are insufficient and the user accepts this optional extension. Use it only after:
-
-1. Event direction, current range, and event-detection parameters are confirmed.
-2. `analysis.detect_events(...)` has been run.
-3. `analysis.extract_features(...)` has been run.
-4. `analysis.filtered_df` exists, or the user has explicitly chosen to use unfiltered events.
-
-## Current Package Status
-
-`PoreMindWaveformEncoder` is not implemented/exported by the current PoreMind package. Keep the policy below as a future-compatible extension, but do not call this import or fabricate embedding columns in the current environment.
-
-The currently available waveform-based DL models are MAGJAM and MAGJAM_d4 through `MultiSampleAnalysis.build_DL_model`; they are classifiers, not interchangeable encoder objects.
-
-## Import (future-compatible only)
+Use this optional extension after S8 event filtering and QC approval. Use only when requested or approved by the user. Preserve the accepted event boundaries. Skip this step by default.
 
 ```python
-from poremind import PoreMindWaveformEncoder  # unavailable in the current package
+from poremind import PoreMindWaveformEncoder
+
+encoder = PoreMindWaveformEncoder.from_pretrained("ResidualConv1DAE", latent_dim=32)
+cols = analysis.add_embeddings(encoder)
 ```
 
-If this class is not exposed in the current PoreMind environment, do not invent embeddings. Say that the interface is unavailable and continue with handcrafted features and/or PoreMind DL.
+For a user checkpoint call `PoreMindWaveformEncoder.load(path)`. For new weights instantiate the requested architecture and call `encoder.fit(analysis)`. Use `encoder.finetune(analysis)` only on explicit request. Save new weights outside the official directory. Preserve sample separation for evaluation. Never infer independent validation from event-level CV.
 
-## Adapter Guidance
-
-Use a small adapter layer because the final encoder API may vary:
-
-```python
-def add_poremind_embeddings(analysis, encoder_config=None, data="filtered", prefix="PME"):
-    from poremind import PoreMindWaveformEncoder
-    encoder = PoreMindWaveformEncoder(**(encoder_config or {}))
-    df = analysis.filtered_df if data == "filtered" else analysis.feature_df
-    if df is None:
-        raise ValueError("feature_df/filtered_df is required before encoding")
-    return encoder, df
-```
-
-## Recommended Inputs
-
-Use confirmed event windows, denoised waveforms, `start_idx`, `end_idx`, `trace_id`, optional expansion, and optional normalization such as `blockade`, `mad`, `minmax`, or `none`.
-
-## Recommended Outputs
-
-Embedding columns should be named:
-
-```text
-PME_001, PME_002, ..., PME_N
-```
-
-Save:
-
-```text
-s6_events/embeddings.csv
-s6_events/encoder_config.json
-s6_events/embedding_projection.png
-s6_events/feature_vs_embedding.png
-```
+Save the returned AE_1 through AE_N columns with event identifiers in s7_filter/embeddings.csv. Record encoder.config, source ID or path, training groups, and seed in the run log. Keep visualization for S9. Recompute after re-filtering. Stop for confirmation before moving on.
 
 ## Required Comparison
 

@@ -48,6 +48,7 @@ class AnalysisController:
         self.session.feature_params = {}
         self.session.filter_params = {}
         self.session.model_params = {}
+        self.session.embedding_cols = []
         self.session.dl_params = {}
         self.session.analysis = analysis
 
@@ -174,9 +175,33 @@ class AnalysisController:
     ) -> pd.DataFrame:
         analysis = self._require_analysis()
         analysis.filter_events(method=method, parameters=parameters, blockage_lim=blockage_lim)
+        self.session.embedding_cols = []
         self.session.filter_params = {"method": method, "parameters": parameters or {}, "blockage_lim": blockage_lim}
         assert analysis.filtered_df is not None
         self.session.outputs["filtered_df"] = analysis.filtered_df
+        return analysis.filtered_df
+
+    def add_embeddings(self, source, architecture, dim, path, tune, epochs, output):
+        from poremind import PoreMindWaveformEncoder
+        analysis = self._require_analysis()
+        if source == "Local":
+            encoder = PoreMindWaveformEncoder.load(path)
+        elif source == "Official":
+            encoder = PoreMindWaveformEncoder.from_pretrained(architecture, int(dim))
+        else:
+            encoder = PoreMindWaveformEncoder(architecture, int(dim))
+            encoder.fit(analysis, epochs=int(epochs))
+        if tune and source != "Train":
+            encoder.finetune(analysis, epochs=int(epochs))
+        if output.strip():
+            root = Path("ui_exports/encoders").resolve()
+            dest = (root / output.strip()).resolve()
+            if dest.parent != root or dest.exists():
+                raise ValueError("Choose a new folder name under ui_exports/encoders.")
+            encoder.save(dest)
+        cols = analysis.add_embeddings(encoder)
+        self.session.outputs["filtered_df"] = analysis.filtered_df
+        self.session.embedding_cols = cols
         return analysis.filtered_df
 
     def do_dimensionality_reduction(
@@ -333,6 +358,7 @@ class AnalysisController:
             "best_model": best_name,
             "models": models,
             "feature_cols": feature_cols,
+            "embeddings": package.get("embeddings", []),
             "label_col": str(package.get("label_col", "label")),
             "scores": package.get("scores", {}),
             "cv_results": package.get("cv_results") or analysis.model_cv_results,
@@ -442,6 +468,7 @@ class AnalysisController:
             "models": models,
             "best_model": best_name,
             "feature_cols": list(feature_cols),
+            "embeddings": payload.get("embeddings", []),
             "label_col": str(payload.get("label_col") or "label"),
             "scores": dict(payload.get("scores") or {}),
             "cv_results": analysis.model_cv_results,
@@ -573,6 +600,17 @@ class AnalysisController:
                 exported[name] = str(p)
         return exported
 
+    def _export_encoder(self):
+        analysis = self.session.analysis
+        if analysis is None:
+            return None
+        package = analysis.best_model_package or {}
+        snapshots = package.get("embeddings", [])
+        if snapshots and self.session.model_params:
+            return snapshots[0][1]
+        current = getattr(analysis, "_embeddings", {}).get("AE")
+        return current[1] if current else None
+
     def export_params_json(self, path: str | Path) -> str:
         payload = {
             "sample_paths": self.session.sample_paths,
@@ -584,6 +622,9 @@ class AnalysisController:
             "model_params": self.session.model_params,
             "dl_params": self.session.dl_params,
         }
+        encoder = self._export_encoder()
+        if encoder is not None:
+            payload["encoder"] = encoder.config
         p = Path(path)
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -608,6 +649,13 @@ analysis.detect_events(**{self.session.detect_params!r})
 analysis.extract_features(**{self.session.feature_params!r})
 analysis.filter_events(**{self.session.filter_params!r})
 '''
+        encoder = self._export_encoder()
+        if encoder is not None:
+            folder = p.stem + "_encoder"
+            encoder.save(p.parent / folder)
+            script += "from pathlib import Path\nfrom poremind import PoreMindWaveformEncoder\n"
+            script += f"encoder = PoreMindWaveformEncoder.load(Path(__file__).parent / {folder!r})\n"
+            script += "analysis.add_embeddings(encoder)\n"
         if self.session.model_params:
             script += f'''analysis.build_best_model(**{self.session.model_params!r})
 '''

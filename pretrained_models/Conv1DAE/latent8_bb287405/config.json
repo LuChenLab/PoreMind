@@ -1,0 +1,29 @@
+{
+  "model_name": "Conv1DAE",
+  "latent_dim": 8,
+  "channels": [
+    32,
+    64,
+    128
+  ],
+  "kernel_size": 7,
+  "dropout": 0.1,
+  "lr": 0.001,
+  "run_name": "Conv1DAE__latent8__lr0p001__drop0p1__channels32-64-128__kernel_size7__bb287405",
+  "input_len": 100,
+  "dataset_balanced_sampling": true,
+  "best_epoch": 96,
+  "best_val_mse": 0.0014232262838049792,
+  "train_config": {
+    "epochs": 100,
+    "early_stopping_patience": 15,
+    "batch_size": 512,
+    "weight_decay": 0.0001,
+    "scheduler_factor": 0.5,
+    "scheduler_patience": 5,
+    "gradient_clip_norm": 1.0,
+    "seed": 42,
+    "device": "cuda",
+    "dataset_balanced_sampling": true
+  }
+}

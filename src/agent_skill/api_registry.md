@@ -18,7 +18,7 @@ MAGJAM symbols are lazy exports because importing them requires PyTorch:
 from poremind import MAGJAM_MODELS, MSSJambaHybrid, MAGJAMExtractor, MAGJAMFullModel
 ~~~
 
-PoreMindWaveformEncoder is not exported by the current package. If it is unavailable, do not fabricate embeddings; continue with handcrafted features or PoreMind DL.
+Use `from poremind import PoreMindWaveformEncoder` with the DL extra. After S8 filtering and user approval, load with `encoder = PoreMindWaveformEncoder.from_pretrained("ResidualConv1DAE")` and call `cols = analysis.add_embeddings(encoder)`. Follow poremind_encoder_policy.md. If unavailable, report the missing dependency and never fabricate embeddings.
 
 ## Create Analysis Object
 

@@ -1134,6 +1134,23 @@ def create_app():
                         filter_btn = gr.Button("Run filter_events", scale=4)
                         filter_stop_btn = gr.Button("Stop", variant="stop", scale=1)
                     filtered_df = gr.Dataframe(label="filtered_df")
+                    with gr.Accordion("Self-supervised learning (optional)", open=False):
+                        gr.Markdown("Run after filtering. Requires PyTorch. Training uses filtered events.")
+                        ae_source = gr.Radio(["Official", "Local", "Train"], value="Official", label="Encoder source")
+                        ae_name = gr.Dropdown(
+                            choices=["LinearAE", "MLPAE", "Conv1DAE", "ResidualConv1DAE",
+                                     "DilatedConv1DAE", "DilatedResidualConv1DAE", "LSTMAE",
+                                     "BiLSTMAE", "TransformerAE", "CNNTransformerAE"],
+                            value="ResidualConv1DAE", label="Architecture (Official or Train)")
+                        ae_dim = gr.Radio([8, 16, 32], value=32, label="Dimensions (Official or Train)")
+                        ae_path = gr.Textbox(label="Local encoder directory (Local only)")
+                        ae_tune = gr.Checkbox(label="Fine-tune loaded encoder")
+                        ae_epochs = gr.Number(value=20, minimum=1, precision=0, label="Training or fine-tuning epochs")
+                        ae_save = gr.Textbox(label="Optional new folder name under ui_exports/encoders")
+                        ae_run = gr.Button("Extract embeddings")
+                        ae_features = gr.Radio(["Handcrafted", "Embedding", "Combined"], value="Embedding",
+                                               label="Features for reduction and classical ML")
+                        ae_apply = gr.Button("Apply feature selection")
 
                 with gr.Column(scale=4):
                     gr.Markdown("### Plot parameters")
@@ -1483,7 +1500,7 @@ def create_app():
             else:
                 dr_available = select_feature_columns(dr_df)
                 dr_defaults = _default_feature_columns(dr_df)
-            model_df = _ui_dataframe("feature")
+            model_df = _ui_dataframe("filtered")
             if model_df is None:
                 model_available = []
                 model_defaults = []
@@ -2218,6 +2235,23 @@ def create_app():
             outputs=column_selector_outputs,
             queue=False,
         )
+        def select_ae_features(mode):
+            df = _ui_dataframe("filtered")
+            if df is None:
+                raise gr.Error("Filter events first.")
+            cols = _default_feature_columns(df) if mode != "Embedding" else []
+            if mode != "Handcrafted":
+                if not ctl.session.embedding_cols or not set(ctl.session.embedding_cols).issubset(df.columns):
+                    raise gr.Error("Extract embeddings first.")
+                cols = [*cols, *ctl.session.embedding_cols]
+            update = gr.update(choices=select_feature_columns(df), value=cols)
+            return "filtered", update, update
+
+        ae_run.click(ctl.add_embeddings,
+                     inputs=[ae_source, ae_name, ae_dim, ae_path, ae_tune, ae_epochs, ae_save],
+                     outputs=[filtered_df]).success(
+            select_ae_features, inputs=[ae_features], outputs=[dr_data, dr_cols, m_cols])
+        ae_apply.click(select_ae_features, inputs=[ae_features], outputs=[dr_data, dr_cols, m_cols])
         filter_stop_btn.click(fn=None, cancels=[filter_event], queue=False)
         vis_btn.click(
             draw_feature_filter,

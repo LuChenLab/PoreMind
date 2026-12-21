@@ -1,0 +1,3 @@
+*.pt binary
+**/config.json -text
+registry.json text eol=lf

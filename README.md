@@ -218,6 +218,20 @@ analysis.pl.attribute(
 )
 ```
 
+## Self-supervised learning
+
+After filtering events, install the DL extra from this checkout with `pip install -e ".[dl]"`. Choose from 10 architectures and 66 checkpoints.
+
+```python
+from poremind import PoreMindWaveformEncoder
+
+encoder = PoreMindWaveformEncoder.from_pretrained("ResidualConv1DAE", latent_dim=32)
+cols = analysis.add_embeddings(encoder)
+analysis.do_pca(feature_cols=cols)
+```
+
+[Training and fine-tuning](docs/self-supervised.md) · [Notebook](notebooks/self_supervised_learning.ipynb)
+
 ## Notebook Example
 
 Run the notebook example: [`notebooks/step_by_step_analysis.ipynb`](./notebooks/step_by_step_analysis.ipynb).

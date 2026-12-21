@@ -349,7 +349,7 @@ Outputs:
 
 Next Options:
 A. Provide or accept a blockade-ratio range for S8 `blockade_gmm`
-B. Ask for waveform embedding as an optional S7 extension
+B. Ask for waveform embedding as an optional post-S8 extension
 C. Inspect feature distributions or specific events before filtering
 D. Tell me any concern or change you want for this stage before continuing.
 ```

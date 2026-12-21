@@ -24,7 +24,7 @@ exclude_current_params = None
 
 ## Suggested Features and Models
 
-Start with `duration_s`, `blockade_ratio`, `segment_std`, `segment_skew`, and `segment_kurt`. Add waveform features, embeddings, or residual-CNN only after event boundaries are accepted and the user chooses the optional S7 extension.
+Start with `duration_s`, `blockade_ratio`, `segment_std`, `segment_skew`, and `segment_kurt`. Add waveform features, embeddings, or residual-CNN only after event boundaries are accepted and the user chooses the optional post-S8 extension.
 
 ## Common Failure Modes
 

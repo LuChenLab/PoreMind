@@ -16,6 +16,9 @@ _MAGJAM_EXPORTS = {
 
 def __getattr__(name: str):
     """Lazily expose MAGJAM symbols without making torch a core import."""
+    if name == "PoreMindWaveformEncoder":
+        from .encoder import PoreMindWaveformEncoder
+        return PoreMindWaveformEncoder
     if name in _MAGJAM_EXPORTS:
         from . import magjam
 
@@ -24,6 +27,7 @@ def __getattr__(name: str):
 
 __all__ = [
     "__version__",
+    "PoreMindWaveformEncoder",
     "AnalysisConfig",
     "analyze_abf_to_event_df",
     "LabeledDataset",

@@ -32,7 +32,7 @@ Use `SKILL.md` as the highest-priority project instruction, then consult `api_re
 6. `exclude_current_params` must be a narrow baseline/open-pore current band from the accepted baseline/noise window, not a broad artifact-exclusion range.
 7. Every reply uses `Explanation`, `Quick Summary`, `Outputs`, and `Next Options`.
 8. Save `02_params.lock.json`, stage outputs, user feedback, and `reproduce_analysis.py`.
-9. `PoreMindWaveformEncoder` is an optional S7 representation extension, not a default step and not an event detector.
+9. `PoreMindWaveformEncoder` is an optional post-S8 representation extension, not a default step and not an event detector.
 10. Default response language is English. Reply in Chinese when the user clearly asks or continues in Chinese; keep only useful technical terms in English.
 11. Full-sweep current plots are QC overviews only. The main user-facing current figure must be a short selected window, with the selected range, reason, visual clarity, and user confirmation stated explicitly.
 12. S7 must produce feature maps for `blockade_ratio` vs `duration_s` and `blockade_ratio` vs `segment_std`; the main displayed `blockade_ratio` axis should be 0-1 because it is a raw ratio, not percent. S8 defaults to `blockade_gmm`; S9 defaults to PCA only.

@@ -130,6 +130,6 @@ For a custom DL model, pass an instantiated `torch.nn.Module` with a `forward` m
 
 - Input readers currently implemented: ABF and CSV.
 - The package is an offline analysis workflow; near-real-time acquisition and REST serving are outside the current code.
-- PoreMindWaveformEncoder is not exported by the current package. The agent-skill policy keeps it as an optional/future-compatible extension and must not fabricate embeddings when the interface is unavailable.
+- After filtering, [waveform embeddings](self-supervised.md) can augment handcrafted features.
 - Event-level CV can overestimate generalization when events from the same sample are correlated; sample-level splitting should be used when the study design permits it.
 

@@ -20,4 +20,5 @@ class UIAnalysisSession:
     model_params: dict = field(default_factory=dict)
     dl_params: dict = field(default_factory=dict)
 
+    embedding_cols: list[str] = field(default_factory=list)
     outputs: dict = field(default_factory=dict)

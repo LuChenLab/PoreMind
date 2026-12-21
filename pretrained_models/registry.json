@@ -1,0 +1,596 @@
+{
+  "BiLSTMAE/latent16_66f5a236": {
+    "model_name": "BiLSTMAE",
+    "latent_dim": 16,
+    "run_name": "BiLSTMAE__latent16__lr0p001__drop0p1__hidden_size128__num_layers1__66f5a236",
+    "best_val_mse": 0.0012736335302179214,
+    "config.json": "adf6448bb0ca05af39047051da84932106f4ce8250cd373318e380d15e91efce",
+    "best_model.pt": "c9c01dc5e6ce48426df0f4163a046fd5d70ff7352ed90f9eb7d2ef9e83e9af06",
+    "default": true
+  },
+  "BiLSTMAE/latent16_9e39e8bb": {
+    "model_name": "BiLSTMAE",
+    "latent_dim": 16,
+    "run_name": "BiLSTMAE__latent16__lr0p001__drop0p1__hidden_size128__num_layers2__9e39e8bb",
+    "best_val_mse": 0.0017839124266174622,
+    "config.json": "93a85fdab83411aef1142f800dceceb46ab97fd9b499009af441285625202e79",
+    "best_model.pt": "2f09a4e0a4aa7923bd5265a4276e7d536aee2d6133ff00058a343e8e16b08023",
+    "default": false
+  },
+  "BiLSTMAE/latent16_faedc864": {
+    "model_name": "BiLSTMAE",
+    "latent_dim": 16,
+    "run_name": "BiLSTMAE__latent16__lr0p001__drop0p1__hidden_size64__num_layers1__faedc864",
+    "best_val_mse": 0.0013989244471304119,
+    "config.json": "63a54829ab382485a170293d9be8b643955f5aafc8be737aeff6bde1e7c8964c",
+    "best_model.pt": "77f9d9e848322b57b67641c81db7829ad3ab49b2c487c817c6bc36072d8b9e37",
+    "default": false
+  },
+  "BiLSTMAE/latent16_2369fec2": {
+    "model_name": "BiLSTMAE",
+    "latent_dim": 16,
+    "run_name": "BiLSTMAE__latent16__lr0p001__drop0p1__hidden_size64__num_layers2__2369fec2",
+    "best_val_mse": 0.0012794626236427575,
+    "config.json": "af319a05e541b9aedf5ab076e11b1af7818a5be1095e587df94fac43996b850b",
+    "best_model.pt": "705589de2eb52342d0f169b847b6d3426b2dd367b7f4aabcf526b5fad23eadd7",
+    "default": false
+  },
+  "BiLSTMAE/latent32_f705b699": {
+    "model_name": "BiLSTMAE",
+    "latent_dim": 32,
+    "run_name": "BiLSTMAE__latent32__lr0p001__drop0p1__hidden_size128__num_layers1__f705b699",
+    "best_val_mse": 0.0015184650328592397,
+    "config.json": "c23b6865622dd2e348aa3de831b3c750ccd530c2852a18dcb9cf4f4487f46715",
+    "best_model.pt": "4bb922395c67d5339fc6a4500e59d112ecc544cbdb4879661c91aa87bd9bb778",
+    "default": false
+  },
+  "BiLSTMAE/latent32_3fd3f8be": {
+    "model_name": "BiLSTMAE",
+    "latent_dim": 32,
+    "run_name": "BiLSTMAE__latent32__lr0p001__drop0p1__hidden_size128__num_layers2__3fd3f8be",
+    "best_val_mse": 0.0010325763578293845,
+    "config.json": "e0ec5b7fadda0a6bf8ccf0091f8457c0b5e1e09c9ce3e65e89e52fd059c2a17d",
+    "best_model.pt": "ca5fef327a24ca799429a9e7d17e3e54760aa9bc6dfb3f89e14e66bdde02ccf2",
+    "default": true
+  },
+  "BiLSTMAE/latent32_8669a9f5": {
+    "model_name": "BiLSTMAE",
+    "latent_dim": 32,
+    "run_name": "BiLSTMAE__latent32__lr0p001__drop0p1__hidden_size64__num_layers1__8669a9f5",
+    "best_val_mse": 0.0013550089643104002,
+    "config.json": "dfbc3b90fd548fc95ee49b95d2c0c369623f23b001d6f32bb5635c6f37ac245a",
+    "best_model.pt": "920846ca45af7b7c1d4e3ae52786f4382e12d0f98218db1e1a15e516687485ba",
+    "default": false
+  },
+  "BiLSTMAE/latent32_e1c6f054": {
+    "model_name": "BiLSTMAE",
+    "latent_dim": 32,
+    "run_name": "BiLSTMAE__latent32__lr0p001__drop0p1__hidden_size64__num_layers2__e1c6f054",
+    "best_val_mse": 0.0029574601066997275,
+    "config.json": "227a911a765eb64177b011ec6142436b51f18ba6459096c94e46717b4d5991a5",
+    "best_model.pt": "bcc78d8b482ac16cf07c944655c8842b0100a0d6d25678b9f8080a620bcc4cff",
+    "default": false
+  },
+  "BiLSTMAE/latent8_ca1cf61a": {
+    "model_name": "BiLSTMAE",
+    "latent_dim": 8,
+    "run_name": "BiLSTMAE__latent8__lr0p001__drop0p1__hidden_size128__num_layers1__ca1cf61a",
+    "best_val_mse": 0.0011603304483287502,
+    "config.json": "6d6ddde1b69403c07e90369ff9de7f9009818916ba96201d26ff4c60c82c2e2a",
+    "best_model.pt": "124e02a9eb028a9c4aaf95dfc953814b5f727ca0ef73805fdf290b051ab41f18",
+    "default": false
+  },
+  "BiLSTMAE/latent8_18fc7ad6": {
+    "model_name": "BiLSTMAE",
+    "latent_dim": 8,
+    "run_name": "BiLSTMAE__latent8__lr0p001__drop0p1__hidden_size128__num_layers2__18fc7ad6",
+    "best_val_mse": 0.0011009874833689537,
+    "config.json": "fba1f3c0fb83f6662ead2f694030eb546fbce00db38fc50e18f6ed3c9c3fb0f4",
+    "best_model.pt": "ca383a8d0b0978a34fbe956174cdf60c47376f6f526f34de2a2c17f0b6513b1b",
+    "default": true
+  },
+  "BiLSTMAE/latent8_5013c127": {
+    "model_name": "BiLSTMAE",
+    "latent_dim": 8,
+    "run_name": "BiLSTMAE__latent8__lr0p001__drop0p1__hidden_size64__num_layers1__5013c127",
+    "best_val_mse": 0.0013778143838862889,
+    "config.json": "f8f77978a258e2e982b10d771e2d25a62091dd0aa0f865d01e84c7808c0a5a15",
+    "best_model.pt": "2f5092d057d466511c8f7fa28ad1ca2809d20daf7c41287a547dffeed8c8cb17",
+    "default": false
+  },
+  "BiLSTMAE/latent8_74faef28": {
+    "model_name": "BiLSTMAE",
+    "latent_dim": 8,
+    "run_name": "BiLSTMAE__latent8__lr0p001__drop0p1__hidden_size64__num_layers2__74faef28",
+    "best_val_mse": 0.0012397957398206927,
+    "config.json": "a90f409006b93851d6f67230486542bfcab2ab641edadf61580110f32e18d1ab",
+    "best_model.pt": "82585afe3b3fdb5c89071e46a712ca6d3f27c595800854c8dbe776aa13f0840c",
+    "default": false
+  },
+  "CNNTransformerAE/latent16_55b3f38e": {
+    "model_name": "CNNTransformerAE",
+    "latent_dim": 16,
+    "run_name": "CNNTransformerAE__latent16__lr0p001__drop0p1__kernel_size7__num_layers2__d_model128__nhead8__dim_feedforward256__cnn_channels64__55b3f38e",
+    "best_val_mse": 0.0007503164124500472,
+    "config.json": "44fa8534bac8ccce9136c564750f7284341cfc46c3938efde54f7495838fbe69",
+    "best_model.pt": "60b7a14bef908e1f87c1cec114487b96ad49830e7e0cfdaf58a9bdbb91a62c0b",
+    "default": true
+  },
+  "CNNTransformerAE/latent16_9071105f": {
+    "model_name": "CNNTransformerAE",
+    "latent_dim": 16,
+    "run_name": "CNNTransformerAE__latent16__lr0p001__drop0p1__kernel_size7__num_layers2__d_model64__nhead4__dim_feedforward128__cnn_channels32__9071105f",
+    "best_val_mse": 0.0014438354555750266,
+    "config.json": "97f0cdb0847e91695afa14126bfbded9eae0747bd44eceb337d42dcf641a1278",
+    "best_model.pt": "69afd9e502d0cb5abdc0259bba2d703bebc5512d9c30ae3153333c079d2fded9",
+    "default": false
+  },
+  "CNNTransformerAE/latent32_0bc0bc26": {
+    "model_name": "CNNTransformerAE",
+    "latent_dim": 32,
+    "run_name": "CNNTransformerAE__latent32__lr0p001__drop0p1__kernel_size7__num_layers2__d_model128__nhead8__dim_feedforward256__cnn_channels64__0bc0bc26",
+    "best_val_mse": 0.0017333370196865872,
+    "config.json": "490716eacdb7fb4124a80ce801d6bd3216e986a8dc2053f47f84fc38015c7abe",
+    "best_model.pt": "f6dc841948c1df2727f159e8aeb4571e3512e5297144e3cfac771f2eb974b573",
+    "default": false
+  },
+  "CNNTransformerAE/latent32_dd7341c0": {
+    "model_name": "CNNTransformerAE",
+    "latent_dim": 32,
+    "run_name": "CNNTransformerAE__latent32__lr0p001__drop0p1__kernel_size7__num_layers2__d_model64__nhead4__dim_feedforward128__cnn_channels32__dd7341c0",
+    "best_val_mse": 0.0009148608405666891,
+    "config.json": "1eb4f8472f187cd57ea6e323f50d807f411389cdab1d6583ef5cd76426ae3d18",
+    "best_model.pt": "fcb3e9e0936c957802eeb18ac0cd94e971ffb67378339e540b35788494290c0a",
+    "default": true
+  },
+  "CNNTransformerAE/latent8_db01ea37": {
+    "model_name": "CNNTransformerAE",
+    "latent_dim": 8,
+    "run_name": "CNNTransformerAE__latent8__lr0p001__drop0p1__kernel_size7__num_layers2__d_model128__nhead8__dim_feedforward256__cnn_channels64__db01ea37",
+    "best_val_mse": 0.0009650939464336261,
+    "config.json": "ac7c8ef726de55f9a0fa4ad67c7550df5f3da5a4b09071d7b1cbd9d1516569eb",
+    "best_model.pt": "dfab0f0b55b9251d14a340b062d6846b02550527b71fecb83f8a2d7868400607",
+    "default": false
+  },
+  "CNNTransformerAE/latent8_e83312c6": {
+    "model_name": "CNNTransformerAE",
+    "latent_dim": 8,
+    "run_name": "CNNTransformerAE__latent8__lr0p001__drop0p1__kernel_size7__num_layers2__d_model64__nhead4__dim_feedforward128__cnn_channels32__e83312c6",
+    "best_val_mse": 0.0007215900623123161,
+    "config.json": "cbfaef27e58d85cdf4a65d3c61bfe5920c2cd2a00e388b2128a9766ea1187c9f",
+    "best_model.pt": "354a6f696b4fd78903d7f10fa37e3bd0138dc5c23d01274c999a490dfc74c265",
+    "default": true
+  },
+  "Conv1DAE/latent16_c8b7a899": {
+    "model_name": "Conv1DAE",
+    "latent_dim": 16,
+    "run_name": "Conv1DAE__latent16__lr0p001__drop0p1__channels32-64-128__kernel_size7__c8b7a899",
+    "best_val_mse": 0.0015382720303023234,
+    "config.json": "0fcd8be1abb61e119d61a479e7dbb5a8ee410ca7da11d246c6e8e4e2426ea4bb",
+    "best_model.pt": "75c9964d2a9a2aef175a840e84d453d3105376137a1c1c35f9b289846d9cc25b",
+    "default": true
+  },
+  "Conv1DAE/latent32_1c789c4e": {
+    "model_name": "Conv1DAE",
+    "latent_dim": 32,
+    "run_name": "Conv1DAE__latent32__lr0p001__drop0p1__channels32-64-128__kernel_size7__1c789c4e",
+    "best_val_mse": 0.001435781603504438,
+    "config.json": "7c2e7d9af2b10105d00047290614841ab513a7904ae83ddfe607b82fa4dd9acc",
+    "best_model.pt": "85b58f527b11a10caa1b77aec36924717475ec18f787f75470763746b8723ade",
+    "default": true
+  },
+  "Conv1DAE/latent8_bb287405": {
+    "model_name": "Conv1DAE",
+    "latent_dim": 8,
+    "run_name": "Conv1DAE__latent8__lr0p001__drop0p1__channels32-64-128__kernel_size7__bb287405",
+    "best_val_mse": 0.0014232262838049792,
+    "config.json": "e96ca63d38bb0c277e10473273d5ceaf72873bce91390f3ea43a9b7d6f0c13d0",
+    "best_model.pt": "d8a5eacef6b1f0d6e656a4250103ef930dd55c7958b2c40cba24462e15a0f093",
+    "default": true
+  },
+  "DilatedConv1DAE/latent16_b5a68489": {
+    "model_name": "DilatedConv1DAE",
+    "latent_dim": 16,
+    "run_name": "DilatedConv1DAE__latent16__lr0p001__drop0p1__channels64__dilations1-2-4-8-16__kernel_size3__b5a68489",
+    "best_val_mse": 0.0008700502839928959,
+    "config.json": "f88e43c3677904bd35902d34e40e255f1cb2b64217a2b9f6d35a17104e6d2500",
+    "best_model.pt": "c327926fc25550e72128f4b459ef2c8c3ea906a53be4f52d3dc4d8574cdc0adb",
+    "default": true
+  },
+  "DilatedConv1DAE/latent16_02df981d": {
+    "model_name": "DilatedConv1DAE",
+    "latent_dim": 16,
+    "run_name": "DilatedConv1DAE__latent16__lr0p001__drop0p1__channels64__dilations1-2-4-8__kernel_size3__02df981d",
+    "best_val_mse": 0.001260718454432208,
+    "config.json": "be1b85cb4892b7dd2c32e6c0795650c147d6c4ccc3c53624ab06214166e049d5",
+    "best_model.pt": "e4d2d6cb6678c67b5e9deb55fc9a8e00ed010c607d530cac52ada8d6a598e768",
+    "default": false
+  },
+  "DilatedConv1DAE/latent32_89fba720": {
+    "model_name": "DilatedConv1DAE",
+    "latent_dim": 32,
+    "run_name": "DilatedConv1DAE__latent32__lr0p001__drop0p1__channels64__dilations1-2-4-8-16__kernel_size3__89fba720",
+    "best_val_mse": 0.0008262539449788164,
+    "config.json": "e2bce869a821e90a4ff9e83a91e508d05c4dd920e90ca05e4a102811270063ea",
+    "best_model.pt": "f4630db60c2c1d5877e18ff2547ea56c7888b7dfc862840c9e0605668165c9be",
+    "default": true
+  },
+  "DilatedConv1DAE/latent32_27297bef": {
+    "model_name": "DilatedConv1DAE",
+    "latent_dim": 32,
+    "run_name": "DilatedConv1DAE__latent32__lr0p001__drop0p1__channels64__dilations1-2-4-8__kernel_size3__27297bef",
+    "best_val_mse": 0.0011930688888242003,
+    "config.json": "44cf8d29d2bdbefe0ddf5bfa178f01bdf5cc1fd52be4573b87b8baeb8da6c443",
+    "best_model.pt": "a70f5aa57029d3fe6c956a90974eed70d348822190797d0f7f629d5411f5e3f9",
+    "default": false
+  },
+  "DilatedConv1DAE/latent8_f1084a05": {
+    "model_name": "DilatedConv1DAE",
+    "latent_dim": 8,
+    "run_name": "DilatedConv1DAE__latent8__lr0p001__drop0p1__channels64__dilations1-2-4-8-16__kernel_size3__f1084a05",
+    "best_val_mse": 0.0010745962463261094,
+    "config.json": "dfa6a10a4cecbb9d7a47093346d22dfe6e8d42614af52ed7dea5ce47c3ce93de",
+    "best_model.pt": "ad3195fa99200deaa121f8b74525a6345a6df4c60df56e1fa94fed3760087c63",
+    "default": true
+  },
+  "DilatedConv1DAE/latent8_eefd5762": {
+    "model_name": "DilatedConv1DAE",
+    "latent_dim": 8,
+    "run_name": "DilatedConv1DAE__latent8__lr0p001__drop0p1__channels64__dilations1-2-4-8__kernel_size3__eefd5762",
+    "best_val_mse": 0.0014596945475204848,
+    "config.json": "5c77d6b8be08209d900ec27334cfb8956cee2c58fccb9ae9da336a97eb509135",
+    "best_model.pt": "df52fa2a0cab8c6f99ffccd96efd70314299c9423f11722dbb344473e20454fa",
+    "default": false
+  },
+  "DilatedResidualConv1DAE/latent16_9ab23d10": {
+    "model_name": "DilatedResidualConv1DAE",
+    "latent_dim": 16,
+    "run_name": "DilatedResidualConv1DAE__latent16__lr0p001__drop0p1__channels64__dilations1-2-4-8-16__kernel_size3__9ab23d10",
+    "best_val_mse": 0.0005456663293443853,
+    "config.json": "d946392531c4b5a4955c6ad352a3a4b8ac1e46db3cf2107083f7b870dafe3403",
+    "best_model.pt": "c8b803218a67dd4581ef02063e79cff1c009b00bc5719e111ec247b38ebdbd8b",
+    "default": false
+  },
+  "DilatedResidualConv1DAE/latent16_133de12a": {
+    "model_name": "DilatedResidualConv1DAE",
+    "latent_dim": 16,
+    "run_name": "DilatedResidualConv1DAE__latent16__lr0p001__drop0p1__channels64__dilations1-2-4-8__kernel_size3__133de12a",
+    "best_val_mse": 0.0005273622027743841,
+    "config.json": "1ceefe27157d638382225bcdce6493778e0bb0c7f5d0aec1a0ff7bc1f3677e3a",
+    "best_model.pt": "b8ab67324c1d005cac7b83cdc7225a6221cafd6b1d8791cfa45bf34eaa1ad830",
+    "default": true
+  },
+  "DilatedResidualConv1DAE/latent32_65291dea": {
+    "model_name": "DilatedResidualConv1DAE",
+    "latent_dim": 32,
+    "run_name": "DilatedResidualConv1DAE__latent32__lr0p001__drop0p1__channels64__dilations1-2-4-8-16__kernel_size3__65291dea",
+    "best_val_mse": 0.00048345751565648243,
+    "config.json": "7e174e560749f0857df294551b6c167c395cec5c02c5feb91f4f02123194d32b",
+    "best_model.pt": "42ed6381b2ed5b384472bc87c5ef08ea21ace648fa9d369d5d6f330291b5205a",
+    "default": true
+  },
+  "DilatedResidualConv1DAE/latent32_3309f8e6": {
+    "model_name": "DilatedResidualConv1DAE",
+    "latent_dim": 32,
+    "run_name": "DilatedResidualConv1DAE__latent32__lr0p001__drop0p1__channels64__dilations1-2-4-8__kernel_size3__3309f8e6",
+    "best_val_mse": 0.000577205652007251,
+    "config.json": "ec1c4243480e131f069b7b6562e4b5a96c6f362d472d28825bbb8133d3d29e79",
+    "best_model.pt": "b780cd30605197802eb6594f874146cd3773defb1d1aee8ed8993ff6a343f837",
+    "default": false
+  },
+  "DilatedResidualConv1DAE/latent8_cd8d74d5": {
+    "model_name": "DilatedResidualConv1DAE",
+    "latent_dim": 8,
+    "run_name": "DilatedResidualConv1DAE__latent8__lr0p001__drop0p1__channels64__dilations1-2-4-8-16__kernel_size3__cd8d74d5",
+    "best_val_mse": 0.0006847816293884534,
+    "config.json": "cec0d3033b4010c08b189533ec999f282a048a4dc93e179108b040cd2e0c6410",
+    "best_model.pt": "6bccb8a2faee537383de9669a2f02ab71ee1e106514e5bece328847a60666d1d",
+    "default": true
+  },
+  "DilatedResidualConv1DAE/latent8_de58ac33": {
+    "model_name": "DilatedResidualConv1DAE",
+    "latent_dim": 8,
+    "run_name": "DilatedResidualConv1DAE__latent8__lr0p001__drop0p1__channels64__dilations1-2-4-8__kernel_size3__de58ac33",
+    "best_val_mse": 0.0008344595044036396,
+    "config.json": "56d3eb9701442101b9d74735c18c5d4298a087b19ec521cd7521d520ff8df1f9",
+    "best_model.pt": "b627b61beb85971918e1495086e82d81698e4b88bccb1d7abb5b7d879273e2d4",
+    "default": false
+  },
+  "LinearAE/latent16_01d86e92": {
+    "model_name": "LinearAE",
+    "latent_dim": 16,
+    "run_name": "LinearAE__latent16__lr0p001__drop0p0__01d86e92",
+    "best_val_mse": 0.00033964416343224,
+    "config.json": "2e75ada6a42e4b45495753a671d39740b6d68e76c87a979cdd15d5d23905689d",
+    "best_model.pt": "056db62c1fa03f4d534f0e7ef67e9d5be8cf1927984a31c21ec133b21436d548",
+    "default": true
+  },
+  "LinearAE/latent32_a90b3ccc": {
+    "model_name": "LinearAE",
+    "latent_dim": 32,
+    "run_name": "LinearAE__latent32__lr0p001__drop0p0__a90b3ccc",
+    "best_val_mse": 0.00013352457426663022,
+    "config.json": "9b1901334d56d3c53be964fe391770c802d270d52d95454240ea0d804c56e25c",
+    "best_model.pt": "5e0fdc50b38e8f54aa9d83c612252cdeb61b0ecea658199ab11390c78cb9136f",
+    "default": true
+  },
+  "LinearAE/latent8_e794030e": {
+    "model_name": "LinearAE",
+    "latent_dim": 8,
+    "run_name": "LinearAE__latent8__lr0p001__drop0p0__e794030e",
+    "best_val_mse": 0.0007542664461652748,
+    "config.json": "8e42c0a9c8f574275b8967195b1d4da0f1072faa5a3a0bf131dea4960880311c",
+    "best_model.pt": "84036e6d0bf8f4ca5f57c03bb5809e37b18c84002fc5a9cc60ffb4e3fb5914e4",
+    "default": true
+  },
+  "LSTMAE/latent16_15803182": {
+    "model_name": "LSTMAE",
+    "latent_dim": 16,
+    "run_name": "LSTMAE__latent16__lr0p001__drop0p1__hidden_size128__num_layers1__15803182",
+    "best_val_mse": 0.001289383348193951,
+    "config.json": "0b7946012f7fd3c0b1f3db85799b368da4c36d1044476d2e5cc0776417bcf4a7",
+    "best_model.pt": "e841bf4f4ab8a5e8cff6bd4eb5e942cac58b8f8e219c51b4410de2db79987808",
+    "default": false
+  },
+  "LSTMAE/latent16_57bbfa3c": {
+    "model_name": "LSTMAE",
+    "latent_dim": 16,
+    "run_name": "LSTMAE__latent16__lr0p001__drop0p1__hidden_size128__num_layers2__57bbfa3c",
+    "best_val_mse": 0.0010758856587926857,
+    "config.json": "f2bbf407a1c3cd197cd27ce2f57bc40ddab3eb06add229848bb9497b5ffbfeda",
+    "best_model.pt": "a6b51def3e2f0850a503741bf8b7279ca13cd00c491c381f2bd9786cf22fb121",
+    "default": true
+  },
+  "LSTMAE/latent16_459c27fb": {
+    "model_name": "LSTMAE",
+    "latent_dim": 16,
+    "run_name": "LSTMAE__latent16__lr0p001__drop0p1__hidden_size64__num_layers1__459c27fb",
+    "best_val_mse": 0.0025297709507867694,
+    "config.json": "3338ab8f12f86e1d88eac8ff4b8fbeeb805a9a91648447ea133688b8c0c82440",
+    "best_model.pt": "1f8469963fffe5110da0310138544705417c71e85abe1605d3f7ea04b758f7d4",
+    "default": false
+  },
+  "LSTMAE/latent16_adefb42a": {
+    "model_name": "LSTMAE",
+    "latent_dim": 16,
+    "run_name": "LSTMAE__latent16__lr0p001__drop0p1__hidden_size64__num_layers2__adefb42a",
+    "best_val_mse": 0.001519837067462504,
+    "config.json": "096f2c817a82316fe9d816cd6897c4be4751a605e9948d317cae39321be92030",
+    "best_model.pt": "07061e577aabcb02b9e50f7ce1169a185c447dd7eeef1f11ce63022ddb291c06",
+    "default": false
+  },
+  "LSTMAE/latent32_86d67fe5": {
+    "model_name": "LSTMAE",
+    "latent_dim": 32,
+    "run_name": "LSTMAE__latent32__lr0p001__drop0p1__hidden_size128__num_layers1__86d67fe5",
+    "best_val_mse": 0.0025333292796858586,
+    "config.json": "07262ea2671d594c73db3cceb321dc975c4ccb63686236162b70bedb1b7c9e2d",
+    "best_model.pt": "97361714ba35a1fb70bada80126c8b5f3e8ff55501f821a610d39cb7437b604b",
+    "default": false
+  },
+  "LSTMAE/latent32_0ccdfd5a": {
+    "model_name": "LSTMAE",
+    "latent_dim": 32,
+    "run_name": "LSTMAE__latent32__lr0p001__drop0p1__hidden_size128__num_layers2__0ccdfd5a",
+    "best_val_mse": 0.0009528992377454415,
+    "config.json": "76fef12febf0e612e15962e9ea79ceccf36604b93df45380bcfb7a5f7f324020",
+    "best_model.pt": "c1ae5da48c40f143bd9dc94760b99be744038b522eef14102f8cbef8575ac166",
+    "default": true
+  },
+  "LSTMAE/latent32_8368c2f2": {
+    "model_name": "LSTMAE",
+    "latent_dim": 32,
+    "run_name": "LSTMAE__latent32__lr0p001__drop0p1__hidden_size64__num_layers1__8368c2f2",
+    "best_val_mse": 0.002184434240916744,
+    "config.json": "6cef0ed70b63f2231c588f7d7c4791c98cbdc9acc200348c2fd47e4672b1bdb0",
+    "best_model.pt": "80cf7e75f93a71ed4e6e9addce8f4ce0db3fcea29675778268453de98b1d35eb",
+    "default": false
+  },
+  "LSTMAE/latent32_0be68210": {
+    "model_name": "LSTMAE",
+    "latent_dim": 32,
+    "run_name": "LSTMAE__latent32__lr0p001__drop0p1__hidden_size64__num_layers2__0be68210",
+    "best_val_mse": 0.0015640427736798301,
+    "config.json": "d871bea3a59792ac4e4ad52f17e42a19ae879e85bf44b5a597ae0c03dd865c06",
+    "best_model.pt": "f123931a106d85bd4724162d019da2c237f1eff55903c6f095b31dc683108c5d",
+    "default": false
+  },
+  "LSTMAE/latent8_0fecb139": {
+    "model_name": "LSTMAE",
+    "latent_dim": 8,
+    "run_name": "LSTMAE__latent8__lr0p001__drop0p1__hidden_size128__num_layers1__0fecb139",
+    "best_val_mse": 0.0013324479368748143,
+    "config.json": "8a476deb07da6da1346f5b9c43d5044c7600b837065c314224c4dcd3713f2edd",
+    "best_model.pt": "fc8b9421c0cda4cb75abe58d697d27855b0f9e7cd340d5680f60c29b84e9d88c",
+    "default": false
+  },
+  "LSTMAE/latent8_a231e05f": {
+    "model_name": "LSTMAE",
+    "latent_dim": 8,
+    "run_name": "LSTMAE__latent8__lr0p001__drop0p1__hidden_size128__num_layers2__a231e05f",
+    "best_val_mse": 0.001299274113989668,
+    "config.json": "7a9599c87ef8f785a3a0c1f4eb47827d640bf48eedb3bce2e8edc849fe4ffa21",
+    "best_model.pt": "eb1724c0b5849e5d6aeba28dda7873a428a6be12d9c64e1969833afc43fe1134",
+    "default": true
+  },
+  "LSTMAE/latent8_ad3aa955": {
+    "model_name": "LSTMAE",
+    "latent_dim": 8,
+    "run_name": "LSTMAE__latent8__lr0p001__drop0p1__hidden_size64__num_layers1__ad3aa955",
+    "best_val_mse": 0.002085425796394702,
+    "config.json": "b39a08f3f04f7862ee5c066adfe1942852a02146f5942e3c0d9e61ee2ed13cf9",
+    "best_model.pt": "cb517315ad791501fff075ac4be463e5468d31ac523a387f296b527d392c0629",
+    "default": false
+  },
+  "LSTMAE/latent8_b18af2e1": {
+    "model_name": "LSTMAE",
+    "latent_dim": 8,
+    "run_name": "LSTMAE__latent8__lr0p001__drop0p1__hidden_size64__num_layers2__b18af2e1",
+    "best_val_mse": 0.0016874046123120934,
+    "config.json": "d8539d652b38883eeee3c383ccd26cc740a72f20a7ce12eabd1a4fd24e76ed2d",
+    "best_model.pt": "1179ed0af2c6e2c2f3feaefad2aacc4af1b1d36fac28dab07201bc3e5f050589",
+    "default": false
+  },
+  "MLPAE/latent16_00e755ed": {
+    "model_name": "MLPAE",
+    "latent_dim": 16,
+    "run_name": "MLPAE__latent16__lr0p001__drop0p1__hidden_dims256-128__00e755ed",
+    "best_val_mse": 0.00038242759819695493,
+    "config.json": "9b62fc9973c32e30ba969b6a495a81e29a967b58047cbe7299567aa6c0bc8947",
+    "best_model.pt": "f7ff7c5049b743a04cdf66b894c3268ab741772a3f9909b992705d5fd7e67183",
+    "default": true
+  },
+  "MLPAE/latent16_afeac0f0": {
+    "model_name": "MLPAE",
+    "latent_dim": 16,
+    "run_name": "MLPAE__latent16__lr0p001__drop0p1__hidden_dims512-256-128__afeac0f0",
+    "best_val_mse": 0.0004304321173549397,
+    "config.json": "557374631c969c6debc35c29846a213e030111d16164187364571e4be81aaf95",
+    "best_model.pt": "38053b5855a07191fb3ff4497847bbc855258def6c91167155913572fa1f6931",
+    "default": false
+  },
+  "MLPAE/latent32_479f88ca": {
+    "model_name": "MLPAE",
+    "latent_dim": 32,
+    "run_name": "MLPAE__latent32__lr0p001__drop0p1__hidden_dims256-128__479f88ca",
+    "best_val_mse": 0.00034441611205693334,
+    "config.json": "b9d17f7178897a268c9bd0429ef5246b024be4d410db0c8c98e731ca2a4c0d8c",
+    "best_model.pt": "7c9e88325009ed19a830cb5e37b60d20912ddd5c34fa6f03a68720020d3a01b0",
+    "default": true
+  },
+  "MLPAE/latent32_4ef159ec": {
+    "model_name": "MLPAE",
+    "latent_dim": 32,
+    "run_name": "MLPAE__latent32__lr0p001__drop0p1__hidden_dims512-256-128__4ef159ec",
+    "best_val_mse": 0.00044914926365891006,
+    "config.json": "7ead68fb92342624258f511656d968bd68657c3ca897906d04bcf80b0c047e5b",
+    "best_model.pt": "8bb2c1e30b487a34201747d212188f210d7a3c8848904720b958c9deb7b2d27a",
+    "default": false
+  },
+  "MLPAE/latent8_ec184922": {
+    "model_name": "MLPAE",
+    "latent_dim": 8,
+    "run_name": "MLPAE__latent8__lr0p001__drop0p1__hidden_dims256-128__ec184922",
+    "best_val_mse": 0.0005589502197835827,
+    "config.json": "cb8a9bf7e8fd92997d9e7307b310e3e2a99a80e1dbb174e5688fef5f8e1baf63",
+    "best_model.pt": "a43c21418ec3629c423801f1057988f3a6ba91e90bf6bdda51c9f45a9f917577",
+    "default": true
+  },
+  "MLPAE/latent8_45fbd864": {
+    "model_name": "MLPAE",
+    "latent_dim": 8,
+    "run_name": "MLPAE__latent8__lr0p001__drop0p1__hidden_dims512-256-128__45fbd864",
+    "best_val_mse": 0.0005637022622977383,
+    "config.json": "19e2f24630b25852e14ee65af70d7ef64d9e541b3345f042aa3fd25c1d24637e",
+    "best_model.pt": "47642e799c5e4d6cfb8a4d212f775ab56cfb9e56f1b7d46baa821fde660c2676",
+    "default": false
+  },
+  "ResidualConv1DAE/latent16_b3": {
+    "model_name": "ResidualConv1DAE",
+    "latent_dim": 16,
+    "run_name": "ResidualConv1DAE__latent16__lr0p001__drop0p1__channels64__num_blocks3__kernel_size3__11c0ef4a",
+    "best_val_mse": 0.0015383337376988493,
+    "config.json": "36742da5cd330e394f6343c3a69a2579195b5fe5cece66be0fc8b98d646c216c",
+    "best_model.pt": "e1d188f8831654ea38131ba63f4457b3d7dbe3a8a8cda140de6bbe8a3f758c7a",
+    "default": false
+  },
+  "ResidualConv1DAE/latent16_b5": {
+    "model_name": "ResidualConv1DAE",
+    "latent_dim": 16,
+    "run_name": "ResidualConv1DAE__latent16__lr0p001__drop0p1__channels64__num_blocks5__kernel_size3__0c78fec9",
+    "best_val_mse": 0.001242395373992622,
+    "config.json": "29d58ce10534dc70ff23e4f7c6dbbd8fe2561f181e0c7c5a66aa74999229a688",
+    "best_model.pt": "2b05f4d95a70bd0d4d7e537fec59332d79c9980ff2b5eb35f5d5e4a834d356b8",
+    "default": true
+  },
+  "ResidualConv1DAE/latent32_b3": {
+    "model_name": "ResidualConv1DAE",
+    "latent_dim": 32,
+    "run_name": "ResidualConv1DAE__latent32__lr0p001__drop0p1__channels64__num_blocks3__kernel_size3__0b0428d9",
+    "best_val_mse": 0.0015012282310635783,
+    "config.json": "f4ec4cce543011b7d446176ff5d7c898848645673f6263c3138839f5da42be4e",
+    "best_model.pt": "ea1b9913fbb75474ec654f3d13e498cd095386de45471bdaa61a54ee0beff68f",
+    "default": true
+  },
+  "ResidualConv1DAE/latent32_b5": {
+    "model_name": "ResidualConv1DAE",
+    "latent_dim": 32,
+    "run_name": "ResidualConv1DAE__latent32__lr0p001__drop0p1__channels64__num_blocks5__kernel_size3__7e1493ec",
+    "best_val_mse": 0.0012287927384022623,
+    "config.json": "252cbcb5ebf87b1aba3207d5d4eb84545f39ea2be785960c3ea5b5124111b5b0",
+    "best_model.pt": "fc346503b69ab145524b78bf844ca524e8dff07959c363360cece4d82c1bcc2d",
+    "default": false
+  },
+  "ResidualConv1DAE/latent8_b3": {
+    "model_name": "ResidualConv1DAE",
+    "latent_dim": 8,
+    "run_name": "ResidualConv1DAE__latent8__lr0p001__drop0p1__channels64__num_blocks3__kernel_size3__d01bf5a9",
+    "best_val_mse": 0.0015176742963376455,
+    "config.json": "53eb0d6f44d84743cfd415c91b61fa78fb21f6e9b515d43d2077dd03fffa5188",
+    "best_model.pt": "fba9200d517fa7683592feb25a97f2b0dde4dc3932e4060c2f744db152e2f09c",
+    "default": false
+  },
+  "ResidualConv1DAE/latent8_b5": {
+    "model_name": "ResidualConv1DAE",
+    "latent_dim": 8,
+    "run_name": "ResidualConv1DAE__latent8__lr0p001__drop0p1__channels64__num_blocks5__kernel_size3__a0a45ec5",
+    "best_val_mse": 0.001297020739002619,
+    "config.json": "87937a1b1cf00a991846354675d42946cf83e1b2e81971db5ec878b17eae9613",
+    "best_model.pt": "37bbabcdd79f9bf4a50bfdfdc0344469553dc8c2f2a1b1846f137b57b7a56db4",
+    "default": true
+  },
+  "TransformerAE/latent16_2fb426c2": {
+    "model_name": "TransformerAE",
+    "latent_dim": 16,
+    "run_name": "TransformerAE__latent16__lr0p001__drop0p1__num_layers2__d_model128__nhead8__dim_feedforward256__2fb426c2",
+    "best_val_mse": 0.0009675160727056209,
+    "config.json": "3f516c28ad1aa54282469a28cc6682c1fe678bc67d239f83dcc24a8fffbb06e7",
+    "best_model.pt": "19e29acc3c804042dedc80b8c501b07764b70531a2cff6bd16f7d59efde4ea6e",
+    "default": false
+  },
+  "TransformerAE/latent16_27170ddd": {
+    "model_name": "TransformerAE",
+    "latent_dim": 16,
+    "run_name": "TransformerAE__latent16__lr0p001__drop0p1__num_layers2__d_model64__nhead4__dim_feedforward128__27170ddd",
+    "best_val_mse": 0.0006777380949642975,
+    "config.json": "59bc900dbf64f3da27a46414eebb0deb7c5771f7a0e774924a8d928caaa691c5",
+    "best_model.pt": "59e27400a1a080d42591492a525437357e480377fc7d266bf64c8ae942974dbb",
+    "default": true
+  },
+  "TransformerAE/latent32_f2c2ca45": {
+    "model_name": "TransformerAE",
+    "latent_dim": 32,
+    "run_name": "TransformerAE__latent32__lr0p001__drop0p1__num_layers2__d_model128__nhead8__dim_feedforward256__f2c2ca45",
+    "best_val_mse": 0.0007027464926068205,
+    "config.json": "03152558baadeb907849f2f4e2f966442f9fadda1d733831099e0705aca1fece",
+    "best_model.pt": "9101c385da2eb76c0cbf2a6a716225853bd92c44750e52d370313e15d7e0eac0",
+    "default": false
+  },
+  "TransformerAE/latent32_d9b93e2f": {
+    "model_name": "TransformerAE",
+    "latent_dim": 32,
+    "run_name": "TransformerAE__latent32__lr0p001__drop0p1__num_layers2__d_model64__nhead4__dim_feedforward128__d9b93e2f",
+    "best_val_mse": 0.0006333173460006947,
+    "config.json": "ff31d3841bdbf6e18f69d625696b8555f66fbd84e71ad61c85f6cee9fe677034",
+    "best_model.pt": "b209350bd45edefff650fbdad8710c671b96652e832c7d1132ba4a0e82832140",
+    "default": true
+  },
+  "TransformerAE/latent8_a25ec7a6": {
+    "model_name": "TransformerAE",
+    "latent_dim": 8,
+    "run_name": "TransformerAE__latent8__lr0p001__drop0p1__num_layers2__d_model128__nhead8__dim_feedforward256__a25ec7a6",
+    "best_val_mse": 0.0009908881183946505,
+    "config.json": "211713e4d191d0f559c498b429ee6c8c2991c3b5a25e3b2a413c8fd5c712aef5",
+    "best_model.pt": "0be67f0020b66105f4492e71beb2f648603633c3dd4b4dd28fa127d6c5092696",
+    "default": false
+  },
+  "TransformerAE/latent8_70b5defd": {
+    "model_name": "TransformerAE",
+    "latent_dim": 8,
+    "run_name": "TransformerAE__latent8__lr0p001__drop0p1__num_layers2__d_model64__nhead4__dim_feedforward128__70b5defd",
+    "best_val_mse": 0.0008436492789769545,
+    "config.json": "770be638d87468435c09b76ac06a586210f564c270cc8eca6263867d2a081455",
+    "best_model.pt": "7c3a699f95c431fbc38a4467025dcf4a2a1455107143b49cc9e81d3ac7ecd12e",
+    "default": true
+  }
+}

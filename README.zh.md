@@ -218,6 +218,20 @@ analysis.pl.attribute(
 )
 ```
 
+## 自监督学习
+
+在源码目录通过 `pip install -e ".[dl]"` 安装深度学习依赖。完成事件过滤后，可使用 10 种架构和 66 组权重。
+
+```python
+from poremind import PoreMindWaveformEncoder
+
+encoder = PoreMindWaveformEncoder.from_pretrained("ResidualConv1DAE", latent_dim=32)
+cols = analysis.add_embeddings(encoder)
+analysis.do_pca(feature_cols=cols)
+```
+
+[预训练与微调教程](docs/zh/self-supervised.md) · [Notebook 示例](notebooks/self_supervised_learning.ipynb)
+
 ## Notebook 示例
 
 运行 Notebook 示例：[`notebooks/step_by_step_analysis.ipynb`](./notebooks/step_by_step_analysis.ipynb)。

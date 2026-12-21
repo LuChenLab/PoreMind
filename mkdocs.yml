@@ -49,6 +49,8 @@ nav:
       - Analysis workflow: workflow.md
   - Models:
       - Supported models: models.md
+      - Self-supervised learning: self-supervised.md
+      - 自监督学习: zh/self-supervised.md
       - Model interpretability: interpretability.md
   - Local Web UI: local-ui.md
   - Method framework: nanopore_single_molecule_framework.md

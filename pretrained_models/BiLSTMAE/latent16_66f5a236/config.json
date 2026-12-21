@@ -1,0 +1,25 @@
+{
+  "model_name": "BiLSTMAE",
+  "latent_dim": 16,
+  "hidden_size": 128,
+  "num_layers": 1,
+  "dropout": 0.1,
+  "lr": 0.001,
+  "run_name": "BiLSTMAE__latent16__lr0p001__drop0p1__hidden_size128__num_layers1__66f5a236",
+  "input_len": 100,
+  "dataset_balanced_sampling": true,
+  "best_epoch": 99,
+  "best_val_mse": 0.0012736335302179214,
+  "train_config": {
+    "epochs": 100,
+    "early_stopping_patience": 15,
+    "batch_size": 512,
+    "weight_decay": 0.0001,
+    "scheduler_factor": 0.5,
+    "scheduler_patience": 5,
+    "gradient_clip_norm": 1.0,
+    "seed": 42,
+    "device": "cuda",
+    "dataset_balanced_sampling": true
+  }
+}

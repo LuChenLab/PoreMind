@@ -86,6 +86,7 @@ class MultiSampleAnalysis:
     detect_events_simple_object: dict[str, list[Event]] = field(default_factory=dict)
     feature_df: pd.DataFrame | None = None
     filtered_df: pd.DataFrame | None = None
+    _embeddings: dict = field(default_factory=dict, init=False, repr=False)
     best_model_package: dict[str, Any] | None = None
     DL_model_package: dict[str, Any] | None = None
     DL_model_packages: dict[str, dict[str, Any]] = field(default_factory=dict)
@@ -1012,6 +1013,7 @@ class MultiSampleAnalysis:
         if parameters:
             cfg.update(parameters)
 
+        self._embeddings = {}
         if len(df) == 0:
             df["is_noise"] = []
             df["quality_tag"] = []
@@ -1208,6 +1210,20 @@ class MultiSampleAnalysis:
         }
         return {"folds": folds, "aggregate": agg, "labels": all_labels}
 
+    def add_embeddings(self, encoder, prefix: str = "AE", batch_size: int = 512) -> list[str]:
+        """Attach embeddings in event order. Reusing a prefix replaces its previous columns."""
+        values = encoder.transform(self, batch_size=batch_size)
+        cols = [f"{prefix}_{i+1}" for i in range(values.shape[1])]
+        saved = getattr(self, "_embeddings", {})
+        old = saved.get(prefix, ([], None))[0]
+        df = self.filtered_df.drop(columns=old, errors="ignore")
+        if set(cols).intersection(df.columns):
+            raise ValueError("Embedding column already exists. Choose a different prefix.")
+        embedded = pd.DataFrame(values, index=df.index, columns=cols)
+        self._embeddings = {**saved, prefix: (cols.copy(), encoder._snapshot())}
+        self.filtered_df = pd.concat([df, embedded], axis=1)
+        return cols
+
     def build_best_model(
         self,
         models: dict[str, Any] | None = None,
@@ -1285,6 +1301,10 @@ class MultiSampleAnalysis:
             raise RuntimeError("all candidate models failed during CV; check labels/class balance")
         best_estimator.fit(X, y)
         all_feature_df = self.feature_df.copy() if self.feature_df is not None else df.copy()
+        embeddings = [(cols, enc) for cols, enc in getattr(self, "_embeddings", {}).values()
+                      if set(cols).intersection(feature_cols)]
+        for cols, encoder in embeddings:
+            all_feature_df[cols] = encoder._predict(self, all_feature_df, 512, "embedding")
         all_X = all_feature_df[feature_cols].fillna(0.0)
         all_pred = best_estimator.predict(all_X)
         summary_cols = []
@@ -1295,6 +1315,7 @@ class MultiSampleAnalysis:
         all_samples_feature_pred["best_model_pred"] = all_pred
         self.best_model_package = {
             "model": best_estimator,
+            "embeddings": embeddings,
             "feature_cols": feature_cols,
             "label_col": label_col,
             "scores": scores,
@@ -1812,6 +1833,10 @@ class MultiSampleAnalysis:
         if label_col not in df.columns:
             raise ValueError(f"label column not found for explain_ml: {label_col}")
         feature_cols = list(feature_cols) if feature_cols is not None else list(self.best_model_package["feature_cols"])
+        if self.best_model_package.get("embeddings"):
+            df = df.copy()
+            for cols, encoder in self.best_model_package["embeddings"]:
+                df[cols] = encoder._predict(self, df, 512, "embedding")
         missing = [c for c in feature_cols if c not in df.columns]
         if missing:
             raise ValueError(f"feature columns missing for explain_ml: {missing}")
@@ -2085,7 +2110,9 @@ class MultiSampleAnalysis:
                     selected_feature_cols = list(self.best_model_package["feature_cols"])
                 else:
                     raise ValueError("feature columns for selected model are unknown")
-            X = features[selected_feature_cols].fillna(0.0)
+            for cols, encoder in (self.best_model_package or {}).get("embeddings", []):
+                out[cols] = encoder._predict(other, features, 512, "embedding")
+            X = out[selected_feature_cols].fillna(0.0)
             pred = selected_model_obj.predict(X)
             out["pred_label"] = pred
             if hasattr(selected_model_obj, "predict_proba"):

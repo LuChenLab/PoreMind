@@ -36,7 +36,7 @@ After confirmation, run `analysis.detect_events`, save event counts and QC outpu
 
 ## S7 Feature Extraction
 
-Run `analysis.extract_features`, save `s6_events/feature_df.csv`, and generate default 2D feature maps: `blockade_ratio` vs `duration_s` and `blockade_ratio` vs `segment_std`. The main user-facing maps must display `blockade_ratio` from 0 to 1 on the x-axis. PoreMind stores `blockade_ratio` as a raw unitless ratio, not a percentage; values outside 0-1 should be counted or summarized as outliers rather than allowed to stretch the main plot. Ask the user to confirm the blockade-ratio inclusion range for S8 `blockade_gmm` and whether there is prior blockade-ratio knowledge. Offer waveform embedding only as an optional S7 extension; do not run it by default. Stop and wait for confirmation.
+Run `analysis.extract_features`, save `s6_events/feature_df.csv`, and generate default 2D feature maps: `blockade_ratio` vs `duration_s` and `blockade_ratio` vs `segment_std`. The main user-facing maps must display `blockade_ratio` from 0 to 1 on the x-axis. PoreMind stores `blockade_ratio` as a raw unitless ratio, not a percentage; values outside 0-1 should be counted or summarized as outliers rather than allowed to stretch the main plot. Ask the user to confirm the blockade-ratio inclusion range for S8 `blockade_gmm` and whether there is prior blockade-ratio knowledge. Offer waveform embedding only after S8 approval; do not run it by default. Stop and wait for confirmation.
 
 ## S8 Event Filtering and QC
 
@@ -48,7 +48,7 @@ Run PCA by default and save PCA coordinates/plots under `s8_visualization/`. Do 
 
 ## S10 Modeling and Representation
 
-Run ML/DL only after prior checkpoints are accepted. PoreMindWaveformEncoder-compatible embeddings belong to optional S7 feature extraction, not default S10 modeling. Any waveform interpretation figure must be event-centered or selected-window based. For the current DL API, `build_DL_model` defaults to `interp_length=500` and `interp_method="interp"`; `interp_method="padding"` is the alternative. `model_name="MAGJAM"` selects d8 and `model_name="MAGJAM_d4"` selects d4; both use waveform inputs only. Stop and wait for confirmation of results and interpretation limits.
+Run ML/DL only after prior checkpoints are accepted. PoreMindWaveformEncoder-compatible embeddings belong to optional post-S8 feature extraction, not default S10 modeling. Any waveform interpretation figure must be event-centered or selected-window based. For the current DL API, `build_DL_model` defaults to `interp_length=500` and `interp_method="interp"`; `interp_method="padding"` is the alternative. `model_name="MAGJAM"` selects d8 and `model_name="MAGJAM_d4"` selects d4; both use waveform inputs only. Stop and wait for confirmation of results and interpretation limits.
 
 ## S11 Unknown-Sample Prediction
 
