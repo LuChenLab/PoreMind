@@ -220,17 +220,66 @@ analysis.pl.attribute(
 
 ## Self-supervised learning
 
-After filtering events, install the DL extra from this checkout with `pip install -e ".[dl]"`. Choose from 10 architectures and 66 checkpoints.
+PoreMind provides 10 autoencoder architectures and 66 sets of pretrained weights for learning features from nanopore event waveforms. After filtering events, **choose one of the three options below**. Training and fine-tuning require no class labels.
+
+**1. Load a model pretrained in our study**
 
 ```python
 from poremind import PoreMindWaveformEncoder
 
 encoder = PoreMindWaveformEncoder.from_pretrained("ResidualConv1DAE", latent_dim=32)
-cols = analysis.add_embeddings(encoder)
-analysis.do_pca(feature_cols=cols)
 ```
 
-[Training and fine-tuning](docs/self-supervised.md) · [Notebook](notebooks/self_supervised_learning.ipynb)
+**2. Train a new encoder on your data**
+
+```python
+from poremind import PoreMindWaveformEncoder
+
+encoder = PoreMindWaveformEncoder("ResidualConv1DAE", latent_dim=32)
+encoder.fit(analysis, epochs=100, batch_size=512)
+encoder.save("./my_encoder")
+```
+
+**3. Fine-tune a pretrained or locally saved encoder**
+
+```python
+from poremind import PoreMindWaveformEncoder
+
+encoder = PoreMindWaveformEncoder.from_pretrained("ResidualConv1DAE", latent_dim=32)
+# For a local model, replace the line above with the following line.
+# encoder = PoreMindWaveformEncoder.load("./my_encoder")
+encoder.finetune(analysis, epochs=20, lr=1e-4)
+encoder.save("./finetuned_encoder")
+```
+
+### Extract features and classify events
+
+With any of the three options, `add_embeddings` adds the learned features to `analysis.filtered_df` and returns their column names. PCA works without labels. Run the final line only if each class has enough labeled events for five-fold cross-validation.
+
+```python
+cols = analysis.add_embeddings(encoder)
+analysis.do_pca(feature_cols=cols)
+analysis.build_best_model(feature_cols=cols, cv=5)
+```
+
+### Supported autoencoders
+
+Use the exact `model_name` below to select an architecture. All models accept `input_len`, `latent_dim` and `dropout`. The pretrained models use 100-point waveforms and produce 8, 16 or 32 features per event.
+
+| Model | `model_name` | Architecture | Key parameters |
+| --- | --- | --- | --- |
+| Linear AE | `LinearAE` | Linear encoder and decoder | `latent_dim` |
+| MLP AE | `MLPAE` | Fully connected layers with nonlinear activations | `hidden_dims` |
+| 1D CNN AE | `Conv1DAE` | Stacked 1D convolutions capture local waveform patterns | `channels`, `kernel_size` |
+| Residual CNN AE | `ResidualConv1DAE` | Residual connections between convolutional layers | `channels`, `num_blocks`, `kernel_size` |
+| Dilated CNN AE | `DilatedConv1DAE` | Dilated convolutions capture patterns at multiple time scales | `channels`, `dilations`, `kernel_size` |
+| Dilated residual CNN AE | `DilatedResidualConv1DAE` | Dilated convolutional blocks with residual connections | `channels`, `dilations`, `kernel_size` |
+| LSTM AE | `LSTMAE` | LSTM encoder and decoder model the waveform as a sequence | `hidden_size`, `num_layers` |
+| BiLSTM AE | `BiLSTMAE` | Bidirectional LSTM encoder and unidirectional LSTM decoder | `hidden_size`, `num_layers` |
+| Transformer AE | `TransformerAE` | Positional encoding and multi-head self-attention | `d_model`, `nhead`, `num_layers`, `dim_feedforward` |
+| CNN–Transformer AE | `CNNTransformerAE` | A Transformer encoder processes local features extracted by 1D convolutions | `cnn_channels`, `kernel_size`, `d_model`, `nhead`, `num_layers`, `dim_feedforward` |
+
+[Pretrained models](pretrained_models/README.md) · [Training and fine-tuning](docs/self-supervised.md) · [Example notebook](notebooks/self_supervised_learning.ipynb)
 
 ## Notebook Example
 

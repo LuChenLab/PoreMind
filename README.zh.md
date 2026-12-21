@@ -220,17 +220,66 @@ analysis.pl.attribute(
 
 ## 自监督学习
 
-PoreMind 提供 10 种自编码器架构和 [66 组预训练权重](pretrained_models/README.md)。完成事件过滤后，下例使用含三个残差块的 `ResidualConv1DAE` 为每个事件提取 32 个波形特征，再用这些特征进行主成分分析。
+PoreMind 提供 10 种自编码器架构和 66 组预训练权重，用于从纳米孔事件波形中提取特征。完成事件过滤后，**任选以下一种方式**获取编码器。训练和微调自编码器均无需类别标签。
+
+**1. 加载本研究的预训练模型**
 
 ```python
 from poremind import PoreMindWaveformEncoder
 
 encoder = PoreMindWaveformEncoder.from_pretrained("ResidualConv1DAE", latent_dim=32)
-cols = analysis.add_embeddings(encoder)
-analysis.do_pca(feature_cols=cols)
 ```
 
-[预训练与微调教程](docs/zh/self-supervised.md) · [Notebook 示例](notebooks/self_supervised_learning.ipynb)
+**2. 使用自己的数据从头训练**
+
+```python
+from poremind import PoreMindWaveformEncoder
+
+encoder = PoreMindWaveformEncoder("ResidualConv1DAE", latent_dim=32)
+encoder.fit(analysis, epochs=100, batch_size=512)
+encoder.save("./my_encoder")
+```
+
+**3. 微调本研究的预训练模型或自己保存的模型**
+
+```python
+from poremind import PoreMindWaveformEncoder
+
+encoder = PoreMindWaveformEncoder.from_pretrained("ResidualConv1DAE", latent_dim=32)
+# 如需微调本地模型，用下一行替换上面的加载语句。
+# encoder = PoreMindWaveformEncoder.load("./my_encoder")
+encoder.finetune(analysis, epochs=20, lr=1e-4)
+encoder.save("./finetuned_encoder")
+```
+
+### 提取特征与事件分类
+
+以上三种方式都可以使用下面的代码。`add_embeddings` 将波形特征写入 `analysis.filtered_df`，并返回新增的列名。主成分分析无需标签。仅当各类别的标注事件数足以进行五折交叉验证时，才运行最后一行。
+
+```python
+cols = analysis.add_embeddings(encoder)
+analysis.do_pca(feature_cols=cols)
+analysis.build_best_model(feature_cols=cols, cv=5)
+```
+
+### 支持的自编码器
+
+用下表中的 `model_name` 指定架构。所有模型均支持 `input_len`、`latent_dim` 和 `dropout`。预训练模型的输入为重采样至 100 点的波形，每个事件可提取 8、16 或 32 个特征。
+
+| 模型 | `model_name` | 模型结构 | 主要参数 |
+| --- | --- | --- | --- |
+| Linear AE | `LinearAE` | 线性编码器与线性解码器 | `latent_dim` |
+| MLP AE | `MLPAE` | 多层全连接网络，使用非线性激活函数 | `hidden_dims` |
+| 1D CNN AE | `Conv1DAE` | 通过多层一维卷积提取局部波形特征 | `channels`, `kernel_size` |
+| Residual CNN AE | `ResidualConv1DAE` | 通过残差连接传递卷积层的输入信息 | `channels`, `num_blocks`, `kernel_size` |
+| Dilated CNN AE | `DilatedConv1DAE` | 通过不同膨胀率的空洞卷积提取多时间尺度特征 | `channels`, `dilations`, `kernel_size` |
+| Dilated residual CNN AE | `DilatedResidualConv1DAE` | 在空洞卷积块中引入残差连接 | `channels`, `dilations`, `kernel_size` |
+| LSTM AE | `LSTMAE` | 使用 LSTM 编码和重构电流序列 | `hidden_size`, `num_layers` |
+| BiLSTM AE | `BiLSTMAE` | 双向 LSTM 编码器与单向 LSTM 解码器 | `hidden_size`, `num_layers` |
+| Transformer AE | `TransformerAE` | 结合位置编码和多头自注意力机制建模时间依赖关系 | `d_model`, `nhead`, `num_layers`, `dim_feedforward` |
+| CNN–Transformer AE | `CNNTransformerAE` | 先用一维卷积提取局部特征，再用 Transformer 编码器建模特征间的关系 | `cnn_channels`, `kernel_size`, `d_model`, `nhead`, `num_layers`, `dim_feedforward` |
+
+[预训练模型](pretrained_models/README.md) · [预训练与微调教程](docs/zh/self-supervised.md) · [Notebook 示例](notebooks/self_supervised_learning.ipynb)
 
 ## Notebook 示例
 
